@@ -1,11 +1,11 @@
-# BilleterieApp
+# GargoteApp
 
-Application web de billetterie de spectacles et d'événements, vendue au guichet par des employés.
+Gargote
 
 Projet universitaire ITUniversity, réalisé en binôme :
 
 - Johny-olivier — ETU004282
-- hectorfresh — ETU4275
+- hectorfresh — ETU004275
 
 Stack : PHP 8.2+, FlightPHP 3, SQLite (PDO), HTML/CSS (Bootstrap 5 local), JavaScript vanilla (modules ES) et `fetch()`.
 
