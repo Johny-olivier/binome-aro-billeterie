@@ -50,12 +50,12 @@
 
 ## Étape 2 : Environnement
 
-- [ ] PHP installé (version : …)
-- [ ] Composer installé (version : …)
-- [ ] Extension `pdo_sqlite` présente (vérifiée avec `php -m`)
+- [x] PHP installé (version : 8.3.6 — minimum 8.2)
+- [x] Composer installé (version : 2.7.1)
+- [x] Extension `pdo_sqlite` présente (vérifiée avec `php -m`)
 - [ ] Environnement identique ou comparable chez les deux membres
 
-**Difficultés rencontrées et solutions trouvées :** …
+**Difficultés rencontrées et solutions trouvées :** client `sqlite3` absent en ligne de commande ; l'inspection de la base se fera avec `php -r` (prévu par le plan). Le script `bin/verifier_environnement.php` répond « OK » chez le membre 1 ; à exécuter chez le membre 2.
 
 ---
 
