@@ -75,20 +75,34 @@ Le navigateur demande `GET /`. `public/index.php` charge l'autoload de Composer 
 ## Étape 4 : Cahier des charges et note de recherche
 
 - [ ] Cahier des charges lu par les deux membres
-- [ ] Rôles et droits de chaque rôle définis (tableau ci-dessous)
-- [ ] Réponses aux pistes de recherche commencées
+- [x] Rôles et droits de chaque rôle définis (tableau ci-dessous)
+- [x] Réponses aux pistes de recherche commencées
 
 **Droits par rôle :**
 
 | Action | Visiteur | Utilisateur | Gestionnaire | Administrateur |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| Catalogue public | ✓ | ✓ | ✓ | ✓ |
+| Profil | ✗ | ✓ | ✓ | ✓ |
+| Clients : voir, créer, modifier | ✗ | ✓ | ✓ | ✓ |
+| Clients : supprimer | ✗ | ✗ | ✓ | ✓ |
+| Catégories, événements, types de billet : voir | ✗ | ✓ | ✓ | ✓ |
+| Catégories, événements, types de billet : gérer | ✗ | ✗ | ✓ | ✓ |
+| Commandes : créer, voir, modifier, confirmer, annuler | ✗ | siennes | toutes | toutes |
+| Commandes : rembourser, supprimer | ✗ | ✗ | ✓ | ✓ |
+| Billets : contrôle d'entrée | ✗ | ✓ | ✓ | ✓ |
+| Tableau de bord, journal, corbeille (restaurer) | ✗ | ✗ | ✓ | ✓ |
+| Corbeille : purger | ✗ | ✗ | ✗ | ✓ |
+| Comptes : gérer | ✗ | ✗ | ✗ | ✓ |
 
 **Pistes de recherche traitées :**
 
 | Piste | Réponse en 3 à 5 lignes | Source consultée |
 |---|---|---|
-| … | … | … |
+| Authentification et autorisation : quelle différence ? | L'authentification vérifie l'identité, l'autorisation vérifie les droits, pour chaque page et chaque action. Les deux contrôles sont indépendants. | À compléter (lecture humaine) |
+| Où vérifier les droits ? | Côté serveur, à l'entrée de chaque route ; masquer un bouton n'est qu'un confort. La propriété des données s'ajoute au rôle. | À compléter (lecture humaine) |
+| Que désigne un persona ? Un parcours ? | Archétype d'utilisateur (profil, objectifs, frustrations) et suite d'étapes pour atteindre un objectif. | À compléter (lecture humaine) |
+| Comment organiser un menu ? Que montre un tri par cartes ? | Regrouper par tâches, libellés stables, niveaux limités ; le tri par cartes fait émerger les groupes attendus. | À compléter (lecture humaine) |
 
 ---
 
