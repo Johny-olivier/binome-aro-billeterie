@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Maquettes B1 — Pages d'erreur</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+    <header class="entete-page">
+        <div>
+            <h1>Pages d'erreur</h1>
+            <p class="sous-titre">403, 404 et 500 — même gabarit, message clair, aucune trace technique — B1-03</p>
+        </div>
+    </header>
+
+    <nav class="nav-maquettes" aria-label="Maquettes B1">
+        <a href="index.html">Index</a>
+        <a href="authentification.html">Authentification</a>
+        <a href="profil.html">Profil</a>
+        <a href="comptes.html">Comptes</a>
+        <a href="clients.html">Clients</a>
+        <a href="journal.html">Journal</a>
+        <a href="corbeille.html">Corbeille</a>
+        <a href="erreurs.html">Erreurs</a>
+    </nav>
+
+    <article class="ecran" id="erreur-403">
+        <header class="ecran__entete">
+            <div>
+                <h2>403 — Accès refusé</h2>
+                <p class="ecran__role">Toute personne connectée · page HTML ou JSON selon l'URL</p>
+            </div>
+        </header>
+        <div class="maquette" data-etat="normal">
+            <div class="maquette__corps">
+                <div class="centre-page">
+                    <p class="code-erreur">403</p>
+                    <h3>Vous n'avez pas accès à cette page</h3>
+                    <p class="sous-titre">Cette action est réservée à un autre rôle. Si vous pensez qu'il s'agit d'une erreur, contactez un administrateur.</p>
+                    <div class="actions" style="justify-content:center;">
+                        <span class="bouton bouton--plein">Retour à l'accueil</span>
+                    </div>
+                </div>
+                <p class="annotation"><strong>Note :</strong> cette page <em>est</em> l'état d'erreur ; les états chargement, vide et succès ne s'appliquent pas. En API, même situation : <code>403</code> + <code>INTERDIT</code> en JSON.</p>
+            </div>
+        </div>
+    </article>
+
+    <article class="ecran" id="erreur-404">
+        <header class="ecran__entete">
+            <div>
+                <h2>404 — Page introuvable</h2>
+                <p class="ecran__role">Visiteur ou connecté · route inconnue, identifiant inexistant ou supprimé</p>
+            </div>
+        </header>
+        <div class="maquette" data-etat="normal">
+            <div class="maquette__corps">
+                <div class="centre-page">
+                    <p class="code-erreur">404</p>
+                    <h3>Cette page n'existe pas</h3>
+                    <p class="sous-titre">L'adresse est peut-être incorrecte, ou l'élément a été supprimé. Utilisez le menu ou revenez à l'accueil.</p>
+                    <div class="actions" style="justify-content:center;">
+                        <span class="bouton bouton--plein">Retour à l'accueil</span>
+                        <span class="bouton">Voir le catalogue</span>
+                    </div>
+                </div>
+                <p class="annotation"><strong>Note :</strong> même code pour une commande appartenant à un autre vendeur (RG-14) : l'existence n'est pas révélée. En API : <code>404</code> + <code>INTROUVABLE</code>.</p>
+            </div>
+        </div>
+    </article>
+
+    <article class="ecran" id="erreur-500">
+        <header class="ecran__entete">
+            <div>
+                <h2>500 — Erreur serveur</h2>
+                <p class="ecran__role">Tout le monde · message générique + référence, détails dans le journal</p>
+            </div>
+        </header>
+        <div class="maquette" data-etat="normal">
+            <div class="maquette__corps">
+                <div class="centre-page">
+                    <p class="code-erreur">500</p>
+                    <h3>Une erreur interne est survenue</h3>
+                    <p class="sous-titre">Réessayez dans quelques instants. Si le problème persiste, communiquez cette référence à l'administrateur :</p>
+                    <p><span class="badge">E-7F3A2C</span></p>
+                    <div class="actions" style="justify-content:center;">
+                        <span class="bouton bouton--plein">Réessayer</span>
+                        <span class="bouton">Retour à l'accueil</span>
+                    </div>
+                </div>
+                <p class="annotation"><strong>Note :</strong> aucune trace, aucun SQL, aucun chemin de fichier affiché. Détails complets dans <code>storage/logs/erreurs.log</code>.</p>
+            </div>
+        </div>
+    </article>
+</div>
+<script src="maquettes.js"></script>
+</body>
+</html>

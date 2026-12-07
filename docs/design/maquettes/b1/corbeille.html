@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Maquettes B1 — Corbeille</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+    <header class="entete-page">
+        <div>
+            <h1>Corbeille</h1>
+            <p class="sous-titre">Restauration et purge des éléments supprimés — B1-03</p>
+        </div>
+    </header>
+
+    <nav class="nav-maquettes" aria-label="Maquettes B1">
+        <a href="index.html">Index</a>
+        <a href="authentification.html">Authentification</a>
+        <a href="profil.html">Profil</a>
+        <a href="comptes.html">Comptes</a>
+        <a href="clients.html">Clients</a>
+        <a href="journal.html">Journal</a>
+        <a href="corbeille.html">Corbeille</a>
+        <a href="erreurs.html">Erreurs</a>
+    </nav>
+
+    <article class="ecran" id="corbeille">
+        <header class="ecran__entete">
+            <div>
+                <h2>Corbeille</h2>
+                <p class="ecran__role">Gestionnaire (restaurer) · Administrateur (purger) · <span class="route">/corbeille</span></p>
+            </div>
+            <div class="barre-etats" role="group" aria-label="État de la maquette corbeille">
+                <button type="button" data-etat="normal" class="actif" aria-pressed="true">Normal</button>
+                <button type="button" data-etat="chargement" aria-pressed="false">Chargement</button>
+                <button type="button" data-etat="vide" aria-pressed="false">Vide</button>
+                <button type="button" data-etat="erreur" aria-pressed="false">Erreur</button>
+                <button type="button" data-etat="succes" aria-pressed="false">Succès</button>
+            </div>
+        </header>
+        <div class="maquette" data-etat="normal">
+            <div class="chrome-app">
+                <span class="chrome-app__marque">BilleterieApp</span>
+                <nav class="chrome-app__menu" aria-label="Menu principal">
+                    <span>Ventes</span>
+                    <span>Clients</span>
+                    <span class="actif">Pilotage</span>
+                    <span>Catalogue public</span>
+                    <span>Mon compte</span>
+                </nav>
+            </div>
+            <div class="maquette__corps">
+                <div class="etat-bloc etat-bloc--chargement" data-pour-etat="chargement">
+                    <p><strong>Chargement de la corbeille…</strong> Onglets visibles mais désactivés, lignes squelettes.</p>
+                    <div class="squelette"><span></span><span></span><span></span></div>
+                </div>
+                <div class="etat-bloc etat-bloc--vide" data-pour-etat="vide">
+                    <p><strong>La corbeille est vide pour ce type.</strong> Message et lien vers la liste correspondante.</p>
+                </div>
+                <div class="etat-bloc etat-bloc--erreur" data-pour-etat="erreur">
+                    <p><strong>409 — Restauration impossible.</strong> « L'adresse e-mail de ce client est désormais utilisée par un autre client. »</p>
+                    <p><strong>403 — Purge refusée.</strong> Un gestionnaire peut restaurer mais pas supprimer définitivement.</p>
+                </div>
+                <div class="etat-bloc etat-bloc--succes" data-pour-etat="succes">
+                    <p><strong>Élément restauré.</strong> Il réapparaît dans sa liste ; journal mis à jour. La purge définitive affiche « Élément supprimé définitivement ».</p>
+                </div>
+
+                <div class="contenu-principal">
+                    <p class="fil-ariane"><span>Accueil</span><span>Pilotage</span><span>Corbeille</span></p>
+                    <h3>Corbeille</h3>
+                    <div class="onglets" role="tablist">
+                        <span class="actif" role="tab" aria-selected="true">Clients (3)</span>
+                        <span role="tab" aria-selected="false">Événements (1)</span>
+                        <span role="tab" aria-selected="false">Types de billet (2)</span>
+                        <span role="tab" aria-selected="false">Commandes (4)</span>
+                    </div>
+                    <table class="tableau">
+                        <thead>
+                        <tr>
+                            <th scope="col">Client</th>
+                            <th scope="col">Ville</th>
+                            <th scope="col">Supprimé le</th>
+                            <th scope="col">Supprimé par</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>Rasoa Miora</td>
+                            <td>Toamasina</td>
+                            <td>06/12/2026 09:12</td>
+                            <td>Soa Admin</td>
+                            <td>
+                                <span class="bouton bouton--petit">Restaurer</span>
+                                <span class="bouton bouton--petit bouton--danger">Purger</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Randria Fara</td>
+                            <td>Antsirabe</td>
+                            <td>05/12/2026 17:40</td>
+                            <td>Rabe Rado</td>
+                            <td>
+                                <span class="bouton bouton--petit">Restaurer</span>
+                                <span class="bouton bouton--petit bouton--danger">Purger</span>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <div class="pagination"><span class="actif">1</span><span>2</span></div>
+
+                    <section class="bloc" style="margin-top:16px;">
+                        <h3>Confirmation (modale)</h3>
+                        <div class="bloc" style="max-width:420px;margin:0 auto;text-align:center;">
+                            <p><strong>Supprimer définitivement ce client ?</strong></p>
+                            <p class="aide-champ">Cette action est irréversible. Les données liées seront supprimées dans une transaction.</p>
+                            <div class="actions" style="justify-content:center;">
+                                <span class="bouton">Annuler</span>
+                                <span class="bouton bouton--danger">Supprimer définitivement</span>
+                            </div>
+                        </div>
+                        <p class="annotation"><strong>Règles :</strong> la modale nomme l'élément, se ferme au clic extérieur et avec Échap ; la purge d'une commande supprime lignes et billets dans une transaction.</p>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </article>
+</div>
+<script src="maquettes.js"></script>
+</body>
+</html>

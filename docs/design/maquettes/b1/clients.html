@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Maquettes B1 — Clients</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+    <header class="entete-page">
+        <div>
+            <h1>Clients</h1>
+            <p class="sous-titre">Liste, fiche, formulaire — B1-03</p>
+        </div>
+    </header>
+
+    <nav class="nav-maquettes" aria-label="Maquettes B1">
+        <a href="index.html">Index</a>
+        <a href="authentification.html">Authentification</a>
+        <a href="profil.html">Profil</a>
+        <a href="comptes.html">Comptes</a>
+        <a href="clients.html">Clients</a>
+        <a href="journal.html">Journal</a>
+        <a href="corbeille.html">Corbeille</a>
+        <a href="erreurs.html">Erreurs</a>
+    </nav>
+
+    <!-- Liste -->
+    <article class="ecran" id="clients-liste">
+        <header class="ecran__entete">
+            <div>
+                <h2>Liste des clients</h2>
+                <p class="ecran__role">Utilisateur, gestionnaire, administrateur · <span class="route">/clients</span> · pagination, tri, recherche, filtre ville</p>
+            </div>
+            <div class="barre-etats" role="group" aria-label="État de la maquette liste des clients">
+                <button type="button" data-etat="normal" class="actif" aria-pressed="true">Normal</button>
+                <button type="button" data-etat="chargement" aria-pressed="false">Chargement</button>
+                <button type="button" data-etat="vide" aria-pressed="false">Vide</button>
+                <button type="button" data-etat="erreur" aria-pressed="false">Erreur</button>
+                <button type="button" data-etat="succes" aria-pressed="false">Succès</button>
+            </div>
+        </header>
+        <div class="maquette" data-etat="normal">
+            <div class="chrome-app">
+                <span class="chrome-app__marque">BilleterieApp</span>
+                <nav class="chrome-app__menu" aria-label="Menu principal">
+                    <span>Ventes</span>
+                    <span class="actif">Clients</span>
+                    <span>Référentiels</span>
+                    <span>Catalogue public</span>
+                    <span>Mon compte</span>
+                </nav>
+            </div>
+            <div class="maquette__corps">
+                <div class="etat-bloc etat-bloc--chargement" data-pour-etat="chargement">
+                    <p><strong>Chargement…</strong> Lignes squelettes, filtres inertes, pas de tableau partiel.</p>
+                    <div class="squelette"><span></span><span></span><span></span><span></span></div>
+                </div>
+                <div class="etat-bloc etat-bloc--vide" data-pour-etat="vide">
+                    <p><strong>Aucun client ne correspond à votre recherche.</strong> Bouton « Réinitialiser les filtres ».</p>
+                </div>
+                <div class="etat-bloc etat-bloc--erreur" data-pour-etat="erreur">
+                    <p><strong>Erreur serveur (référence E-9C21B4).</strong> Message générique, bouton « Réessayer ». La liste précédente n'est pas effacée tant que le rechargement échoue.</p>
+                </div>
+                <div class="etat-bloc etat-bloc--succes" data-pour-etat="succes">
+                    <p><strong>Client supprimé.</strong> Message « Le client a été placé dans la corbeille », liste rechargée, filtres conservés.</p>
+                </div>
+
+                <div class="contenu-principal">
+                    <p class="fil-ariane"><span>Accueil</span><span>Clients</span></p>
+                    <div class="ecran__entete" style="border:0;background:none;padding:0 0 12px;">
+                        <h3>Clients <span class="badge">128</span></h3>
+                        <span class="bouton bouton--plein">Nouveau client</span>
+                    </div>
+                    <div class="filtres">
+                        <div class="champ">
+                            <label for="cli-recherche">Rechercher (nom, e-mail, téléphone)</label>
+                            <div class="saisie" id="cli-recherche"></div>
+                        </div>
+                        <div class="champ">
+                            <label for="cli-ville">Ville</label>
+                            <div class="saisie" id="cli-ville"></div>
+                        </div>
+                        <div class="champ">
+                            <label for="cli-par-page">Par page</label>
+                            <div class="saisie" id="cli-par-page"></div>
+                        </div>
+                    </div>
+                    <table class="tableau">
+                        <thead>
+                        <tr>
+                            <th scope="col">Nom ▾</th>
+                            <th scope="col">Prénom</th>
+                            <th scope="col">Adresse e-mail</th>
+                            <th scope="col">Téléphone</th>
+                            <th scope="col">Ville</th>
+                            <th scope="col">Créé le</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>Rakoto</td>
+                            <td>Naina</td>
+                            <td>naina.rakoto@example.mg</td>
+                            <td>034 12 345 67</td>
+                            <td>Antananarivo</td>
+                            <td>02/12/2026</td>
+                            <td><span class="bouton bouton--petit">Ouvrir</span></td>
+                        </tr>
+                        <tr>
+                            <td>Randria</td>
+                            <td>Fara</td>
+                            <td>fara.randria@example.mg</td>
+                            <td>033 98 765 43</td>
+                            <td>Antsirabe</td>
+                            <td>28/11/2026</td>
+                            <td><span class="bouton bouton--petit">Ouvrir</span></td>
+                        </tr>
+                        <tr>
+                            <td>Rasoa</td>
+                            <td>Miora</td>
+                            <td>—</td>
+                            <td>032 11 223 34</td>
+                            <td>Toamasina</td>
+                            <td>20/11/2026</td>
+                            <td><span class="bouton bouton--petit">Ouvrir</span></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <div class="pagination"><span>‹</span><span class="actif">1</span><span>2</span><span>3</span><span>4</span><span>›</span></div>
+                    <p class="annotation"><strong>Note :</strong> les clients supprimés sont exclus. La recherche attend 300 ms et annule la requête précédente ; l'état est dans l'URL.</p>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- Fiche -->
+    <article class="ecran" id="clients-fiche">
+        <header class="ecran__entete">
+            <div>
+                <h2>Fiche d'un client</h2>
+                <p class="ecran__role">Utilisateur, gestionnaire, administrateur · <span class="route">/clients/@id</span> · 404 si absent ou supprimé</p>
+            </div>
+            <div class="barre-etats" role="group" aria-label="État de la maquette fiche d'un client">
+                <button type="button" data-etat="normal" class="actif" aria-pressed="true">Normal</button>
+                <button type="button" data-etat="chargement" aria-pressed="false">Chargement</button>
+                <button type="button" data-etat="vide" aria-pressed="false">Vide</button>
+                <button type="button" data-etat="erreur" aria-pressed="false">Erreur</button>
+                <button type="button" data-etat="succes" aria-pressed="false">Succès</button>
+            </div>
+        </header>
+        <div class="maquette" data-etat="normal">
+            <div class="chrome-app">
+                <span class="chrome-app__marque">BilleterieApp</span>
+                <nav class="chrome-app__menu" aria-label="Menu principal">
+                    <span>Ventes</span>
+                    <span class="actif">Clients</span>
+                    <span>Référentiels</span>
+                    <span>Catalogue public</span>
+                    <span>Mon compte</span>
+                </nav>
+            </div>
+            <div class="maquette__corps">
+                <div class="etat-bloc etat-bloc--chargement" data-pour-etat="chargement">
+                    <p><strong>Chargement de la fiche…</strong> Squelette des deux blocs.</p>
+                </div>
+                <div class="etat-bloc etat-bloc--vide" data-pour-etat="vide">
+                    <p><strong>Non applicable.</strong> Un identifiant inconnu ou supprimé répond 404 avec le gabarit d'erreur.</p>
+                </div>
+                <div class="etat-bloc etat-bloc--erreur" data-pour-etat="erreur">
+                    <p><strong>409 — Suppression refusée.</strong> « Ce client a des commandes en attente ; annulez-les ou confirmez-les avant de supprimer. »</p>
+                </div>
+                <div class="etat-bloc etat-bloc--succes" data-pour-etat="succes">
+                    <p><strong>Client mis à jour.</strong> Message de succès, données rechargées.</p>
+                </div>
+
+                <div class="contenu-principal">
+                    <p class="fil-ariane"><span>Accueil</span><span>Clients</span><span>Naina Rakoto</span></p>
+                    <div class="ecran__entete" style="border:0;background:none;padding:0 0 12px;">
+                        <h3>Naina Rakoto</h3>
+                        <div class="actions" style="margin:0;">
+                            <span class="bouton">Modifier</span>
+                            <span class="bouton bouton--danger">Supprimer</span>
+                        </div>
+                    </div>
+                    <div class="grille-2">
+                        <section class="bloc">
+                            <h3>Informations</h3>
+                            <div class="ligne ligne--moyenne"></div>
+                            <div class="ligne ligne--moyenne"></div>
+                            <div class="ligne ligne--courte"></div>
+                            <div class="ligne"></div>
+                            <p class="aide-champ">Nom, prénom, e-mail, téléphone, ville, notes. Aucune donnée sensible.</p>
+                        </section>
+                        <section class="bloc">
+                            <h3>Commandes liées</h3>
+                            <div class="etat-bloc etat-bloc--vide" style="display:block;margin:0;">
+                                <p><strong>Aucune commande pour ce client.</strong></p>
+                                <p>Bloc alimenté par <code>/api/clients/@id/commandes</code> à partir de B2-18.</p>
+                            </div>
+                        </section>
+                    </div>
+                    <section class="bloc">
+                        <h3>Historique</h3>
+                        <ul class="chronologie">
+                            <li><time>02/12/2026 10:14</time> Création par Rabe Rado</li>
+                            <li><time>02/12/2026 10:31</time> Modification par Rabe Rado</li>
+                        </ul>
+                        <p class="aide-champ">Bloc visible pour gestionnaire et administrateur uniquement (B1-16).</p>
+                    </section>
+                    <div class="actions">
+                        <span class="bouton">Retour à la liste</span>
+                        <span class="aide-champ">Retrouve la page et les filtres précédents.</span>
+                    </div>
+                    <div class="annotation"><strong>Suppression :</strong> modale de confirmation rappelant le nom du client ; suppression logique (corbeille).</div>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- Formulaire -->
+    <article class="ecran" id="clients-formulaire">
+        <header class="ecran__entete">
+            <div>
+                <h2>Créer ou modifier un client</h2>
+                <p class="ecran__role">Utilisateur, gestionnaire, administrateur · <span class="route">/clients/nouveau</span> et <span class="route">/clients/@id/modifier</span></p>
+            </div>
+            <div class="barre-etats" role="group" aria-label="État de la maquette formulaire client">
+                <button type="button" data-etat="normal" class="actif" aria-pressed="true">Normal</button>
+                <button type="button" data-etat="chargement" aria-pressed="false">Chargement</button>
+                <button type="button" data-etat="vide" aria-pressed="false">Vide</button>
+                <button type="button" data-etat="erreur" aria-pressed="false">Erreur</button>
+                <button type="button" data-etat="succes" aria-pressed="false">Succès</button>
+            </div>
+        </header>
+        <div class="maquette" data-etat="normal" data-garde-contenu="oui">
+            <div class="chrome-app">
+                <span class="chrome-app__marque">BilleterieApp</span>
+                <nav class="chrome-app__menu" aria-label="Menu principal">
+                    <span>Ventes</span>
+                    <span class="actif">Clients</span>
+                    <span>Référentiels</span>
+                    <span>Catalogue public</span>
+                    <span>Mon compte</span>
+                </nav>
+            </div>
+            <div class="maquette__corps">
+                <div class="etat-bloc etat-bloc--chargement" data-pour-etat="chargement">
+                    <p><strong>Envoi en cours.</strong> Bouton « Enregistrer » désactivé, indicateur visible, saisie intacte.</p>
+                </div>
+                <div class="etat-bloc etat-bloc--vide" data-pour-etat="vide">
+                    <p><strong>Non applicable.</strong> Un formulaire vide est l'état normal en création.</p>
+                </div>
+                <div class="etat-bloc etat-bloc--erreur" data-pour-etat="erreur">
+                    <p><strong>422 — Certains champs sont invalides.</strong> Erreurs par champ, focus sur le premier champ en erreur, saisie conservée.</p>
+                </div>
+                <div class="etat-bloc etat-bloc--succes" data-pour-etat="succes">
+                    <p><strong>Client enregistré.</strong> Redirection vers la fiche avec message de succès (201 en création).</p>
+                </div>
+
+                <div class="contenu-principal">
+                    <p class="fil-ariane"><span>Accueil</span><span>Clients</span><span>Formulaire</span></p>
+                    <h3>Nouveau client</h3>
+                    <div class="grille-2">
+                        <section class="bloc">
+                            <h3>Identité</h3>
+                            <div class="champ champ--erreur">
+                                <label for="cli-nom">Nom *</label>
+                                <div class="saisie" id="cli-nom"></div>
+                                <p class="message-champ">Le nom est obligatoire (2 à 80 caractères).</p>
+                            </div>
+                            <div class="champ">
+                                <label for="cli-prenom">Prénom *</label>
+                                <div class="saisie" id="cli-prenom"></div>
+                            </div>
+                        </section>
+                        <section class="bloc">
+                            <h3>Coordonnées</h3>
+                            <div class="champ champ--erreur">
+                                <label for="cli-email">Adresse e-mail</label>
+                                <div class="saisie" id="cli-email"></div>
+                                <p class="message-champ">Cette adresse est déjà utilisée par un autre client.</p>
+                            </div>
+                            <div class="champ">
+                                <label for="cli-telephone">Téléphone</label>
+                                <div class="saisie" id="cli-telephone"></div>
+                            </div>
+                            <div class="champ">
+                                <label for="cli-ville">Ville</label>
+                                <div class="saisie" id="cli-ville"></div>
+                            </div>
+                        </section>
+                    </div>
+                    <section class="bloc">
+                        <h3>Notes</h3>
+                        <div class="champ">
+                            <label for="cli-notes">Notes internes (500 caractères maximum)</label>
+                            <div class="saisie saisie--zone" id="cli-notes"></div>
+                            <p class="aide-champ">0 / 500</p>
+                        </div>
+                    </section>
+                    <div class="actions">
+                        <span class="bouton bouton--plein">Enregistrer</span>
+                        <span class="bouton">Annuler</span>
+                    </div>
+                    <p class="annotation"><strong>Note :</strong> validation serveur autoritaire ; double clic neutralisé (bouton désactivé) ; après erreur, les champs restent remplis.</p>
+                </div>
+            </div>
+        </div>
+    </article>
+</div>
+<script src="maquettes.js"></script>
+</body>
+</html>

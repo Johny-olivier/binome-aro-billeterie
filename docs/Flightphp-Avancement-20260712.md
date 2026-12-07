@@ -26,11 +26,11 @@
 | 1 | Organisation du binôme | À faire | … |
 | 2 | Environnement installé | À faire | … |
 | 3 | Premier « Hello » avec Flight | À faire | … |
-| 4 | Cahier des charges lu et note de recherche commencée | À faire | … |
+| 4 | Cahier des charges lu et note de recherche commencée | En cours | … |
 | 5 | Modèle de données et base SQLite | À faire | … |
 | 6 | Première entité de bout en bout (clients) | À faire | … |
 | 7 | Authentification et rôles | À faire | … |
-| 8 | Maquettes et retours visuels | À faire | … |
+| 8 | Maquettes et retours visuels | En cours | … |
 | 9 | Jalon de fin de séance | À faire | … |
 
 ---
@@ -159,12 +159,12 @@ Le navigateur demande `GET /`. `public/index.php` charge l'autoload de Composer 
 
 ## Étape 8 : Maquettes et retours visuels
 
-- [ ] Croquis ou maquettes des écrans principaux ajoutés au dépôt
-- [ ] Messages de succès et d'erreur présents
-- [ ] État « liste vide » présent
-- [ ] Indicateur de chargement ou retour après une action
+- [x] Croquis ou maquettes des écrans principaux ajoutés au dépôt — écrans B1 (16 écrans, `docs/design/maquettes/b1/index.md`) ; écrans billetterie à ajouter par B2-05
+- [x] Messages de succès et d'erreur présents
+- [x] État « liste vide » présent
+- [x] Indicateur de chargement ou retour après une action
 
-**Décisions de design prises (couleurs, polices, composants) :** …
+**Décisions de design prises (couleurs, polices, composants) :** pour les maquettes B1, basse fidélité volontaire (gris neutres, traits pointillés, HTML/CSS sans outil externe) : elles fixent la structure, la hiérarchie et les cinq états, pas l'habillage. Carte unique centrée pour l'authentification (boutons sociaux présents, non fonctionnels) ; tableaux sans carte imbriquée ; modale de confirmation pour toute action destructrice. La palette, la typographie et les composants définitifs relèvent de B2-04/B2-06.
 
 ---
 
@@ -185,7 +185,7 @@ Une ligne par séance de travail.
 
 | Date | Durée | Réalisé | Reste à faire | Blocages |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| 07/12/2026 | — | C-01 dépôt et règles ; C-02 vérification de l'environnement ; B1-01 FlightPHP et première page ; B1-02 droits, menu, personas, début de recherche ; B1-03 maquettes B1 (16 écrans, 5 états) | B1-04 en attente du schéma SQL et de l'installateur de B2 ; tri par cartes ; sources de recherche | Schéma/seed SQL non encore livrés par B2 |
 
 ---
 
@@ -193,8 +193,8 @@ Une ligne par séance de travail.
 
 | Membre | Principales contributions |
 |---|---|
-| Membre 1 | … |
-| Membre 2 | … |
+| Membre 1 | Dépôt, structure, environnement, socle FlightPHP, droits et menu, documentation de conception (personas, parcours, architecture de l'information), maquettes des écrans B1. |
+| Membre 2 | Modèle de données et scripts SQL, design system et front commun, billetterie (référentiels, commandes, billets, tableau de bord), recette. |
 
 ---
 

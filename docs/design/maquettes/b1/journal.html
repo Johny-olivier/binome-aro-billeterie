@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Maquettes B1 — Journal et historique</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+    <header class="entete-page">
+        <div>
+            <h1>Journal et historique</h1>
+            <p class="sous-titre">Journal des actions et historique par fiche — B1-03</p>
+        </div>
+    </header>
+
+    <nav class="nav-maquettes" aria-label="Maquettes B1">
+        <a href="index.html">Index</a>
+        <a href="authentification.html">Authentification</a>
+        <a href="profil.html">Profil</a>
+        <a href="comptes.html">Comptes</a>
+        <a href="clients.html">Clients</a>
+        <a href="journal.html">Journal</a>
+        <a href="corbeille.html">Corbeille</a>
+        <a href="erreurs.html">Erreurs</a>
+    </nav>
+
+    <!-- Journal -->
+    <article class="ecran" id="journal-liste">
+        <header class="ecran__entete">
+            <div>
+                <h2>Journal des actions</h2>
+                <p class="ecran__role">Gestionnaire, administrateur · <span class="route">/journal</span> · filtres utilisateur, entité, action, dates</p>
+            </div>
+            <div class="barre-etats" role="group" aria-label="État de la maquette journal">
+                <button type="button" data-etat="normal" class="actif" aria-pressed="true">Normal</button>
+                <button type="button" data-etat="chargement" aria-pressed="false">Chargement</button>
+                <button type="button" data-etat="vide" aria-pressed="false">Vide</button>
+                <button type="button" data-etat="erreur" aria-pressed="false">Erreur</button>
+                <button type="button" data-etat="succes" aria-pressed="false">Succès</button>
+            </div>
+        </header>
+        <div class="maquette" data-etat="normal">
+            <div class="chrome-app">
+                <span class="chrome-app__marque">BilleterieApp</span>
+                <nav class="chrome-app__menu" aria-label="Menu principal">
+                    <span>Ventes</span>
+                    <span>Clients</span>
+                    <span class="actif">Pilotage</span>
+                    <span>Catalogue public</span>
+                    <span>Mon compte</span>
+                </nav>
+            </div>
+            <div class="maquette__corps">
+                <div class="etat-bloc etat-bloc--chargement" data-pour-etat="chargement">
+                    <p><strong>Chargement du journal…</strong> Squelette de lignes, filtres inertes.</p>
+                    <div class="squelette"><span></span><span></span><span></span></div>
+                </div>
+                <div class="etat-bloc etat-bloc--vide" data-pour-etat="vide">
+                    <p><strong>Aucune action ne correspond à ces filtres.</strong> Bouton « Réinitialiser les filtres ».</p>
+                </div>
+                <div class="etat-bloc etat-bloc--erreur" data-pour-etat="erreur">
+                    <p><strong>Erreur serveur (référence E-31A9C0).</strong> Message générique, bouton « Réessayer ».</p>
+                </div>
+                <div class="etat-bloc etat-bloc--succes" data-pour-etat="succes">
+                    <p><strong>Journal chargé.</strong> Mention « Données au 07/12/2026 16:20 ».</p>
+                </div>
+
+                <div class="contenu-principal">
+                    <p class="fil-ariane"><span>Accueil</span><span>Pilotage</span><span>Journal</span></p>
+                    <h3>Journal des actions</h3>
+                    <div class="filtres">
+                        <div class="champ">
+                            <label for="jou-utilisateur">Utilisateur</label>
+                            <div class="saisie" id="jou-utilisateur"></div>
+                        </div>
+                        <div class="champ">
+                            <label for="jou-entite">Entité</label>
+                            <div class="saisie" id="jou-entite"></div>
+                        </div>
+                        <div class="champ">
+                            <label for="jou-action">Action</label>
+                            <div class="saisie" id="jou-action"></div>
+                        </div>
+                        <div class="champ">
+                            <label for="jou-date-min">Du</label>
+                            <div class="saisie" id="jou-date-min"></div>
+                        </div>
+                        <div class="champ">
+                            <label for="jou-date-max">Au</label>
+                            <div class="saisie" id="jou-date-max"></div>
+                        </div>
+                    </div>
+                    <table class="tableau">
+                        <thead>
+                        <tr>
+                            <th scope="col">Date ▾</th>
+                            <th scope="col">Utilisateur</th>
+                            <th scope="col">Action</th>
+                            <th scope="col">Entité</th>
+                            <th scope="col">Détails</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>07/12/2026 16:14</td>
+                            <td>Rabe Rado</td>
+                            <td><span class="badge">confirmation</span></td>
+                            <td>commande #184</td>
+                            <td>CMD-2026-000184 · 45 000 Ar</td>
+                        </tr>
+                        <tr>
+                            <td>07/12/2026 15:52</td>
+                            <td>Naina Guichet</td>
+                            <td><span class="badge">connexion</span></td>
+                            <td>utilisateur #7</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>07/12/2026 15:30</td>
+                            <td>Soa Admin</td>
+                            <td><span class="badge badge--danger">suppression</span></td>
+                            <td>client #42</td>
+                            <td>Suppression logique</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <div class="pagination"><span>‹</span><span class="actif">1</span><span>2</span><span>›</span></div>
+                    <p class="annotation"><strong>Note :</strong> aucun hachage ni donnée sensible dans les détails. Les détails JSON sont affichés lisiblement.</p>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- Historique -->
+    <article class="ecran" id="journal-historique">
+        <header class="ecran__entete">
+            <div>
+                <h2>Historique d'une fiche</h2>
+                <p class="ecran__role">Gestionnaire, administrateur · partiel inclus dans les fiches · <span class="route">/api/journal?entite=…&amp;entite_id=…</span></p>
+            </div>
+            <div class="barre-etats" role="group" aria-label="État de la maquette historique">
+                <button type="button" data-etat="normal" class="actif" aria-pressed="true">Normal</button>
+                <button type="button" data-etat="chargement" aria-pressed="false">Chargement</button>
+                <button type="button" data-etat="vide" aria-pressed="false">Vide</button>
+                <button type="button" data-etat="erreur" aria-pressed="false">Erreur</button>
+                <button type="button" data-etat="succes" aria-pressed="false">Succès</button>
+            </div>
+        </header>
+        <div class="maquette" data-etat="normal">
+            <div class="chrome-app">
+                <span class="chrome-app__marque">BilleterieApp</span>
+                <nav class="chrome-app__menu" aria-label="Menu principal">
+                    <span>Ventes</span>
+                    <span class="actif">Clients</span>
+                    <span>Référentiels</span>
+                    <span>Catalogue public</span>
+                    <span>Mon compte</span>
+                </nav>
+            </div>
+            <div class="maquette__corps">
+                <div class="etat-bloc etat-bloc--chargement" data-pour-etat="chargement">
+                    <p><strong>Chargement de l'historique…</strong> Trois lignes squelettes.</p>
+                </div>
+                <div class="etat-bloc etat-bloc--vide" data-pour-etat="vide">
+                    <p><strong>Aucune action enregistrée pour cet élément.</strong></p>
+                </div>
+                <div class="etat-bloc etat-bloc--erreur" data-pour-etat="erreur">
+                    <p><strong>Erreur de chargement.</strong> Le reste de la fiche reste lisible ; bouton « Réessayer » dans le bloc.</p>
+                </div>
+                <div class="etat-bloc etat-bloc--succes" data-pour-etat="succes">
+                    <p><strong>Non applicable.</strong> Bloc de consultation, sans action.</p>
+                </div>
+
+                <div class="contenu-principal">
+                    <p class="fil-ariane"><span>Accueil</span><span>Clients</span><span>Naina Rakoto</span><span>Historique</span></p>
+                    <h3>Historique — Naina Rakoto</h3>
+                    <ul class="chronologie">
+                        <li><time>07/12/2026 16:10</time> Modification par Rabe Rado<br><span class="aide-champ">Téléphone : 034 00 000 00 → 034 12 345 67</span></li>
+                        <li><time>02/12/2026 10:31</time> Modification par Rabe Rado</li>
+                        <li><time>02/12/2026 10:14</time> Création par Rabe Rado</li>
+                    </ul>
+                    <p class="annotation"><strong>Accès :</strong> bloc masqué pour un utilisateur simple. Aucune donnée sensible (jamais de hachage).</p>
+                </div>
+            </div>
+        </div>
+    </article>
+</div>
+<script src="maquettes.js"></script>
+</body>
+</html>

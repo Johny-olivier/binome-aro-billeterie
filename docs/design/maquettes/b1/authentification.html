@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Maquettes B1 — Authentification</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+    <header class="entete-page">
+        <div>
+            <h1>Authentification</h1>
+            <p class="sous-titre">Inscription, connexion, mot de passe oublié, réinitialisation — B1-03</p>
+        </div>
+    </header>
+
+    <nav class="nav-maquettes" aria-label="Maquettes B1">
+        <a href="index.html">Index</a>
+        <a href="authentification.html">Authentification</a>
+        <a href="profil.html">Profil</a>
+        <a href="comptes.html">Comptes</a>
+        <a href="clients.html">Clients</a>
+        <a href="journal.html">Journal</a>
+        <a href="corbeille.html">Corbeille</a>
+        <a href="erreurs.html">Erreurs</a>
+    </nav>
+
+    <!-- Inscription -->
+    <article class="ecran" id="inscription">
+        <header class="ecran__entete">
+            <div>
+                <h2>Inscription</h2>
+                <p class="ecran__role">Visiteur · <span class="route">/inscription</span> · formulaire centré, une colonne</p>
+            </div>
+            <div class="barre-etats" role="group" aria-label="État de la maquette inscription">
+                <button type="button" data-etat="normal" class="actif" aria-pressed="true">Normal</button>
+                <button type="button" data-etat="chargement" aria-pressed="false">Chargement</button>
+                <button type="button" data-etat="vide" aria-pressed="false">Vide</button>
+                <button type="button" data-etat="erreur" aria-pressed="false">Erreur</button>
+                <button type="button" data-etat="succes" aria-pressed="false">Succès</button>
+            </div>
+        </header>
+        <div class="maquette" data-etat="normal" data-garde-contenu="oui">
+            <div class="maquette__corps">
+                <div class="etat-bloc etat-bloc--chargement" data-pour-etat="chargement">
+                    <p><strong>Envoi en cours.</strong> Le bouton est désactivé, un indicateur tourne et la saisie reste affichée.</p>
+                </div>
+                <div class="etat-bloc etat-bloc--vide" data-pour-etat="vide">
+                    <p><strong>Non applicable.</strong> Un formulaire vide est l'état normal.</p>
+                </div>
+                <div class="etat-bloc etat-bloc--erreur" data-pour-etat="erreur">
+                    <p><strong>422 — Certains champs sont invalides.</strong> Résumé en tête de formulaire, erreurs rappelées sous chaque champ, saisie conservée.</p>
+                </div>
+                <div class="etat-bloc etat-bloc--succes" data-pour-etat="succes">
+                    <p><strong>Compte créé.</strong> Session ouverte, message de succès, redirection vers le catalogue.</p>
+                </div>
+
+                <div class="contenu-principal">
+                    <div class="carte-auth">
+                        <h3>Créer un compte</h3>
+                        <div class="champ">
+                            <label for="ins-nom">Nom</label>
+                            <div class="saisie" id="ins-nom"></div>
+                        </div>
+                        <div class="champ">
+                            <label for="ins-prenom">Prénom</label>
+                            <div class="saisie" id="ins-prenom"></div>
+                        </div>
+                        <div class="champ champ--erreur">
+                            <label for="ins-email">Adresse e-mail</label>
+                            <div class="saisie" id="ins-email"></div>
+                            <p class="message-champ">Cette adresse est déjà utilisée.</p>
+                        </div>
+                        <div class="champ champ--erreur">
+                            <label for="ins-mdp">Mot de passe (8 caractères minimum)</label>
+                            <div class="saisie" id="ins-mdp"></div>
+                            <p class="message-champ">Le mot de passe doit contenir au moins 8 caractères.</p>
+                        </div>
+                        <div class="champ">
+                            <label for="ins-confirmation">Confirmation du mot de passe</label>
+                            <div class="saisie" id="ins-confirmation"></div>
+                        </div>
+                        <div class="actions">
+                            <span class="bouton bouton--plein">Créer mon compte</span>
+                        </div>
+                        <p class="lien-centre">Déjà un compte ? <a href="#connexion">Se connecter</a></p>
+                    </div>
+                    <p class="annotation"><strong>Décision :</strong> carte unique centrée, boutons arrondis, pas de split latéral. Le rôle n'apparaît pas et n'est jamais lu de la requête.</p>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- Connexion -->
+    <article class="ecran" id="connexion">
+        <header class="ecran__entete">
+            <div>
+                <h2>Connexion</h2>
+                <p class="ecran__role">Visiteur · <span class="route">/connexion</span> · paramètre <code>redirection</code> validé</p>
+            </div>
+            <div class="barre-etats" role="group" aria-label="État de la maquette connexion">
+                <button type="button" data-etat="normal" class="actif" aria-pressed="true">Normal</button>
+                <button type="button" data-etat="chargement" aria-pressed="false">Chargement</button>
+                <button type="button" data-etat="vide" aria-pressed="false">Vide</button>
+                <button type="button" data-etat="erreur" aria-pressed="false">Erreur</button>
+                <button type="button" data-etat="succes" aria-pressed="false">Succès</button>
+            </div>
+        </header>
+        <div class="maquette" data-etat="normal" data-garde-contenu="oui">
+            <div class="maquette__corps">
+                <div class="etat-bloc etat-bloc--chargement" data-pour-etat="chargement">
+                    <p><strong>Connexion en cours.</strong> Bouton désactivé, indicateur visible, champs non modifiables.</p>
+                </div>
+                <div class="etat-bloc etat-bloc--vide" data-pour-etat="vide">
+                    <p><strong>Non applicable.</strong> Un formulaire vide est l'état normal.</p>
+                </div>
+                <div class="etat-bloc etat-bloc--erreur" data-pour-etat="erreur">
+                    <p><strong>Message unique :</strong> « Adresse e-mail ou mot de passe incorrect. » Aucune indication sur la cause.</p>
+                    <p>Après 5 échecs en 15 minutes : <strong>429</strong> « Trop de tentatives, réessayez dans quelques minutes. »</p>
+                </div>
+                <div class="etat-bloc etat-bloc--succes" data-pour-etat="succes">
+                    <p><strong>Connexion réussie.</strong> Redirection vers la page demandée, ou vers l'accueil du rôle.</p>
+                </div>
+
+                <div class="contenu-principal">
+                    <div class="carte-auth">
+                        <h3>Connexion</h3>
+                        <div class="champ">
+                            <label for="con-email">Adresse e-mail</label>
+                            <div class="saisie" id="con-email"></div>
+                        </div>
+                        <div class="champ">
+                            <label for="con-mdp">Mot de passe</label>
+                            <div class="saisie" id="con-mdp"></div>
+                        </div>
+                        <div class="actions">
+                            <span class="bouton bouton--plein">Se connecter</span>
+                        </div>
+                        <p class="lien-centre"><a href="#mot-de-passe-oublie">Mot de passe oublié ?</a></p>
+                        <div class="separateur">ou</div>
+                        <div class="actions">
+                            <span class="bouton">Continuer avec Google</span>
+                            <span class="bouton">Continuer avec Facebook</span>
+                        </div>
+                        <p class="lien-centre">Pas encore de compte ? <a href="#inscription">S'inscrire</a></p>
+                    </div>
+                    <p class="annotation"><strong>Décision :</strong> boutons sociaux présents mais non fonctionnels (SSO plus tard). Vérification factice si l'e-mail est inconnu, temps de réponse comparable.</p>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- Mot de passe oublié -->
+    <article class="ecran" id="mot-de-passe-oublie">
+        <header class="ecran__entete">
+            <div>
+                <h2>Mot de passe oublié</h2>
+                <p class="ecran__role">Visiteur · <span class="route">/mot-de-passe-oublie</span> · réponse identique que l'e-mail existe ou non</p>
+            </div>
+            <div class="barre-etats" role="group" aria-label="État de la maquette mot de passe oublié">
+                <button type="button" data-etat="normal" class="actif" aria-pressed="true">Normal</button>
+                <button type="button" data-etat="chargement" aria-pressed="false">Chargement</button>
+                <button type="button" data-etat="vide" aria-pressed="false">Vide</button>
+                <button type="button" data-etat="erreur" aria-pressed="false">Erreur</button>
+                <button type="button" data-etat="succes" aria-pressed="false">Succès</button>
+            </div>
+        </header>
+        <div class="maquette" data-etat="normal" data-garde-contenu="oui">
+            <div class="maquette__corps">
+                <div class="etat-bloc etat-bloc--chargement" data-pour-etat="chargement">
+                    <p><strong>Demande en cours.</strong> Bouton désactivé, l'utilisateur ne peut pas envoyer deux fois.</p>
+                </div>
+                <div class="etat-bloc etat-bloc--vide" data-pour-etat="vide">
+                    <p><strong>Non applicable.</strong> Un formulaire vide est l'état normal.</p>
+                </div>
+                <div class="etat-bloc etat-bloc--erreur" data-pour-etat="erreur">
+                    <p><strong>422 — Adresse e-mail invalide.</strong> Une adresse inconnue ne produit pas d'erreur (anti-énumération).</p>
+                </div>
+                <div class="etat-bloc etat-bloc--succes" data-pour-etat="succes">
+                    <p><strong>Demande enregistrée.</strong> « Si un compte existe pour cette adresse, un message vient d'être envoyé. »</p>
+                </div>
+
+                <div class="contenu-principal">
+                    <div class="carte-auth">
+                        <h3>Mot de passe oublié</h3>
+                        <p class="sous-titre">Saisissez l'adresse de votre compte. Un lien de réinitialisation valable 1 heure vous sera envoyé.</p>
+                        <div class="champ">
+                            <label for="oub-email">Adresse e-mail</label>
+                            <div class="saisie" id="oub-email"></div>
+                        </div>
+                        <div class="actions">
+                            <span class="bouton bouton--plein">Envoyer le lien</span>
+                        </div>
+                        <p class="lien-centre"><a href="#connexion">Revenir à la connexion</a></p>
+                    </div>
+                    <p class="annotation"><strong>Limite :</strong> 3 demandes par heure et par adresse (429 au-delà). Le courriel est écrit dans <code>storage/courriels/</code>.</p>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- Réinitialisation -->
+    <article class="ecran" id="reinitialisation">
+        <header class="ecran__entete">
+            <div>
+                <h2>Réinitialisation du mot de passe</h2>
+                <p class="ecran__role">Visiteur · <span class="route">/reinitialisation/@jeton</span> · jeton à usage unique, 1 heure</p>
+            </div>
+            <div class="barre-etats" role="group" aria-label="État de la maquette réinitialisation">
+                <button type="button" data-etat="normal" class="actif" aria-pressed="true">Normal</button>
+                <button type="button" data-etat="chargement" aria-pressed="false">Chargement</button>
+                <button type="button" data-etat="vide" aria-pressed="false">Vide</button>
+                <button type="button" data-etat="erreur" aria-pressed="false">Erreur</button>
+                <button type="button" data-etat="succes" aria-pressed="false">Succès</button>
+            </div>
+        </header>
+        <div class="maquette" data-etat="normal" data-garde-contenu="oui">
+            <div class="maquette__corps">
+                <div class="etat-bloc etat-bloc--chargement" data-pour-etat="chargement">
+                    <p><strong>Enregistrement en cours.</strong> Bouton désactivé, indicateur visible.</p>
+                </div>
+                <div class="etat-bloc etat-bloc--vide" data-pour-etat="vide">
+                    <p><strong>Non applicable.</strong> Un formulaire vide est l'état normal.</p>
+                </div>
+                <div class="etat-bloc etat-bloc--erreur" data-pour-etat="erreur">
+                    <p><strong>409 — Lien expiré ou déjà utilisé.</strong> Le formulaire est remplacé par un message et un lien « Demander un nouveau lien ».</p>
+                </div>
+                <div class="etat-bloc etat-bloc--succes" data-pour-etat="succes">
+                    <p><strong>Mot de passe modifié.</strong> Les autres jetons sont invalidés, redirection vers la connexion.</p>
+                </div>
+
+                <div class="contenu-principal">
+                    <div class="carte-auth">
+                        <h3>Nouveau mot de passe</h3>
+                        <div class="champ champ--erreur">
+                            <label for="rei-mdp">Nouveau mot de passe (8 caractères minimum)</label>
+                            <div class="saisie" id="rei-mdp"></div>
+                            <p class="message-champ">Le mot de passe doit contenir au moins 8 caractères.</p>
+                        </div>
+                        <div class="champ">
+                            <label for="rei-confirmation">Confirmation</label>
+                            <div class="saisie" id="rei-confirmation"></div>
+                        </div>
+                        <div class="actions">
+                            <span class="bouton bouton--plein">Enregistrer</span>
+                        </div>
+                    </div>
+                    <p class="annotation"><strong>Note :</strong> le jeton n'est jamais stocké en clair ; seul son hachage est en base.</p>
+                </div>
+            </div>
+        </div>
+    </article>
+</div>
+<script src="maquettes.js"></script>
+</body>
+</html>

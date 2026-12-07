@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Maquettes B1 — Index</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+    <header class="entete-page">
+        <div>
+            <h1>Maquettes basse fidélité — Binôme 1</h1>
+            <p class="sous-titre">Écrans d'accès, de sécurité, de clients et de comptes · B1-03 · HTML statique + CSS</p>
+        </div>
+    </header>
+
+    <nav class="nav-maquettes" aria-label="Maquettes B1">
+        <a href="index.html">Index</a>
+        <a href="authentification.html">Authentification</a>
+        <a href="profil.html">Profil</a>
+        <a href="comptes.html">Comptes</a>
+        <a href="clients.html">Clients</a>
+        <a href="journal.html">Journal</a>
+        <a href="corbeille.html">Corbeille</a>
+        <a href="erreurs.html">Erreurs</a>
+    </nav>
+
+    <section class="bloc">
+        <h2>Comment lire ces maquettes</h2>
+        <p>Chaque écran est présenté dans une carte avec une barre de boutons <strong>Normal · Chargement · Vide · Erreur · Succès</strong>. Cliquer sur un bouton affiche l'état correspondant : les blocs d'état apparaissent, le contenu se masque ou s'estompe selon le cas. Aucune maquette n'appelle le serveur : tout est statique.</p>
+        <p class="aide-champ">Ouvrir les fichiers directement dans un navigateur (double clic) suffit : aucun serveur n'est nécessaire.</p>
+    </section>
+
+    <div class="grille-index">
+        <a class="carte-index" href="authentification.html">
+            <h3>Authentification</h3>
+            <p>Inscription, connexion, mot de passe oublié, réinitialisation. Carte unique centrée, boutons sociaux présents mais non fonctionnels.</p>
+            <p><span class="badge">4 écrans</span></p>
+        </a>
+        <a class="carte-index" href="profil.html">
+            <h3>Profil et paramètres</h3>
+            <p>Identité, changement de mot de passe, préférences de pagination et de notifications.</p>
+            <p><span class="badge">1 écran</span></p>
+        </a>
+        <a class="carte-index" href="comptes.html">
+            <h3>Comptes utilisateurs</h3>
+            <p>Liste filtrable et fiche d'un compte : rôle, statut, garde-fous du dernier administrateur.</p>
+            <p><span class="badge">2 écrans</span></p>
+        </a>
+        <a class="carte-index" href="clients.html">
+            <h3>Clients</h3>
+            <p>Liste paginée et recherchable, fiche avec commandes liées et historique, formulaire de création/modification.</p>
+            <p><span class="badge">3 écrans</span></p>
+        </a>
+        <a class="carte-index" href="journal.html">
+            <h3>Journal et historique</h3>
+            <p>Journal global filtrable (utilisateur, entité, action, dates) et bloc d'historique réutilisé dans les fiches.</p>
+            <p><span class="badge">2 écrans</span></p>
+        </a>
+        <a class="carte-index" href="corbeille.html">
+            <h3>Corbeille</h3>
+            <p>Éléments supprimés par type, restauration (gestionnaire) et purge définitive (administrateur) avec confirmation.</p>
+            <p><span class="badge">1 écran</span></p>
+        </a>
+        <a class="carte-index" href="erreurs.html">
+            <h3>Pages d'erreur</h3>
+            <p>403, 404 et 500 : même gabarit, message compréhensible, aucune trace technique exposée.</p>
+            <p><span class="badge">3 écrans</span></p>
+        </a>
+    </div>
+
+    <section class="bloc" style="margin-top:20px;">
+        <h2>Couverture des états</h2>
+        <table class="tableau">
+            <thead>
+            <tr>
+                <th scope="col">Écran</th>
+                <th scope="col">Normal</th>
+                <th scope="col">Chargement</th>
+                <th scope="col">Vide</th>
+                <th scope="col">Erreur</th>
+                <th scope="col">Succès</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr><td>Inscription</td><td>✓</td><td>✓</td><td>n/a (formulaire vide = normal)</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Connexion</td><td>✓</td><td>✓</td><td>n/a</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Mot de passe oublié</td><td>✓</td><td>✓</td><td>n/a</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Réinitialisation</td><td>✓</td><td>✓</td><td>n/a</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Profil</td><td>✓</td><td>✓</td><td>n/a (champs préremplis)</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Comptes — liste</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Comptes — fiche</td><td>✓</td><td>✓</td><td>n/a (404 si absent)</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Clients — liste</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Clients — fiche</td><td>✓</td><td>✓</td><td>✓ (bloc commandes vide)</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Clients — formulaire</td><td>✓</td><td>✓</td><td>n/a</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Journal</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Historique</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>n/a (consultation)</td></tr>
+            <tr><td>Corbeille</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Pages 403 / 404 / 500</td><td>✓</td><td>n/a</td><td>n/a</td><td>l'écran lui-même</td><td>n/a</td></tr>
+            </tbody>
+        </table>
+        <p class="aide-champ">« n/a » signale un état sans objet pour l'écran, pas un oubli : les raisons sont indiquées dans la barre d'état de chaque maquette.</p>
+    </section>
+
+    <section class="bloc">
+        <h2>Notes de conception</h2>
+        <ul>
+            <li>Basse fidélité assumée : gris neutres, traits pointillés pour les zones à construire, aucune image ni couleur de marque. La charte définitive vient de B2-04/B2-06.</li>
+            <li>Navigation de chaque maquette alignée sur <code>app/config/menu.php</code> et filtrée selon le rôle indiqué sous le titre de l'écran.</li>
+            <li>Libellés en français, une action sensible nomme toujours son objet (« Supprimer définitivement ce client ? »).</li>
+            <li>Accessibilité : les barres d'état utilisent de vrais boutons avec <code>aria-pressed</code>, les tableaux portent des en-têtes <code>scope="col"</code>, les états ne reposent jamais sur la couleur seule.</li>
+            <li>Messages d'erreur sans détail technique en interface ; une référence courte renvoie au journal.</li>
+        </ul>
+    </section>
+</div>
+<script src="maquettes.js"></script>
+</body>
+</html>

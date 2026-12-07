@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Maquettes B1 — Profil</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+    <header class="entete-page">
+        <div>
+            <h1>Profil et paramètres</h1>
+            <p class="sous-titre">Mon compte, mot de passe, préférences — B1-03</p>
+        </div>
+    </header>
+
+    <nav class="nav-maquettes" aria-label="Maquettes B1">
+        <a href="index.html">Index</a>
+        <a href="authentification.html">Authentification</a>
+        <a href="profil.html">Profil</a>
+        <a href="comptes.html">Comptes</a>
+        <a href="clients.html">Clients</a>
+        <a href="journal.html">Journal</a>
+        <a href="corbeille.html">Corbeille</a>
+        <a href="erreurs.html">Erreurs</a>
+    </nav>
+
+    <article class="ecran" id="profil">
+        <header class="ecran__entete">
+            <div>
+                <h2>Mon compte</h2>
+                <p class="ecran__role">Utilisateur, gestionnaire, administrateur · <span class="route">/profil</span></p>
+            </div>
+            <div class="barre-etats" role="group" aria-label="État de la maquette profil">
+                <button type="button" data-etat="normal" class="actif" aria-pressed="true">Normal</button>
+                <button type="button" data-etat="chargement" aria-pressed="false">Chargement</button>
+                <button type="button" data-etat="vide" aria-pressed="false">Vide</button>
+                <button type="button" data-etat="erreur" aria-pressed="false">Erreur</button>
+                <button type="button" data-etat="succes" aria-pressed="false">Succès</button>
+            </div>
+        </header>
+        <div class="maquette" data-etat="normal" data-garde-contenu="oui">
+            <div class="chrome-app">
+                <span class="chrome-app__marque">BilleterieApp</span>
+                <nav class="chrome-app__menu" aria-label="Menu principal">
+                    <span>Ventes</span>
+                    <span>Clients</span>
+                    <span>Référentiels</span>
+                    <span>Catalogue public</span>
+                    <span class="actif">Mon compte</span>
+                </nav>
+            </div>
+            <div class="maquette__corps">
+                <div class="etat-bloc etat-bloc--chargement" data-pour-etat="chargement">
+                    <p><strong>Enregistrement en cours.</strong> Le bouton du bloc concerné est désactivé, un indicateur tourne.</p>
+                </div>
+                <div class="etat-bloc etat-bloc--vide" data-pour-etat="vide">
+                    <p><strong>Non applicable.</strong> Les champs sont toujours préremplis avec le compte courant.</p>
+                </div>
+                <div class="etat-bloc etat-bloc--erreur" data-pour-etat="erreur">
+                    <p><strong>422 — Mot de passe actuel incorrect.</strong> Erreur rattachée au champ, saisie conservée, aucun autre bloc modifié.</p>
+                </div>
+                <div class="etat-bloc etat-bloc--succes" data-pour-etat="succes">
+                    <p><strong>Modifications enregistrées.</strong> Toast persistant quelques secondes, puis disparition.</p>
+                </div>
+
+                <div class="contenu-principal">
+                    <p class="fil-ariane"><span>Accueil</span><span>Mon compte</span></p>
+                    <h3>Mon compte</h3>
+
+                    <div class="grille-2">
+                        <section class="bloc">
+                            <h3>Identité</h3>
+                            <div class="champ">
+                                <label for="pro-nom">Nom</label>
+                                <div class="saisie" id="pro-nom"></div>
+                            </div>
+                            <div class="champ">
+                                <label for="pro-prenom">Prénom</label>
+                                <div class="saisie" id="pro-prenom"></div>
+                            </div>
+                            <div class="champ">
+                                <label for="pro-email">Adresse e-mail</label>
+                                <div class="saisie" id="pro-email"></div>
+                                <p class="aide-champ">Modifier l'e-mail demande le mot de passe actuel.</p>
+                            </div>
+                            <div class="champ champ--erreur">
+                                <label for="pro-mdp-actuel-1">Mot de passe actuel (si e-mail modifié)</label>
+                                <div class="saisie" id="pro-mdp-actuel-1"></div>
+                                <p class="message-champ">Mot de passe actuel incorrect.</p>
+                            </div>
+                            <div class="actions">
+                                <span class="bouton bouton--plein">Enregistrer</span>
+                            </div>
+                        </section>
+
+                        <section class="bloc">
+                            <h3>Mot de passe</h3>
+                            <div class="champ champ--erreur">
+                                <label for="pro-mdp-actuel-2">Mot de passe actuel</label>
+                                <div class="saisie" id="pro-mdp-actuel-2"></div>
+                                <p class="message-champ">Mot de passe actuel incorrect.</p>
+                            </div>
+                            <div class="champ">
+                                <label for="pro-mdp-nouveau">Nouveau mot de passe (8 caractères minimum)</label>
+                                <div class="saisie" id="pro-mdp-nouveau"></div>
+                            </div>
+                            <div class="champ">
+                                <label for="pro-mdp-confirmation">Confirmation</label>
+                                <div class="saisie" id="pro-mdp-confirmation"></div>
+                            </div>
+                            <div class="actions">
+                                <span class="bouton bouton--plein">Changer le mot de passe</span>
+                            </div>
+                        </section>
+                    </div>
+
+                    <section class="bloc">
+                        <h3>Préférences</h3>
+                        <div class="grille-2">
+                            <div class="champ">
+                                <label for="pro-par-page">Éléments par page</label>
+                                <div class="filtres">
+                                    <span class="bouton bouton--petit">10</span>
+                                    <span class="bouton bouton--petit bouton--plein">20</span>
+                                    <span class="bouton bouton--petit">50</span>
+                                </div>
+                                <p class="aide-champ">Appliqué à toutes les listes connectées, conservé après reconnexion.</p>
+                            </div>
+                            <div class="champ">
+                                <label for="pro-notifications">Notifications</label>
+                                <div class="filtres">
+                                    <span class="bouton bouton--petit bouton--plein">Activées</span>
+                                    <span class="bouton bouton--petit">Désactivées</span>
+                                </div>
+                                <p class="aide-champ">Préférence stockée en base, pas dans le navigateur.</p>
+                            </div>
+                        </div>
+                        <div class="actions">
+                            <span class="bouton bouton--plein">Enregistrer les préférences</span>
+                        </div>
+                    </section>
+
+                    <p class="annotation"><strong>Décision :</strong> le rôle n'apparaît dans aucun formulaire et est ignoré s'il est envoyé. Changement de mot de passe : identifiant de session régénéré.</p>
+                </div>
+            </div>
+        </div>
+    </article>
+</div>
+<script src="maquettes.js"></script>
+</body>
+</html>
