@@ -61,14 +61,14 @@
 
 ## Étape 3 : Premier « Hello » avec Flight
 
-- [ ] FlightPHP installé
-- [ ] Une première route répond dans le navigateur
-- [ ] Choix de départ : minimal / squelette (barrer la mention inutile)
-- [ ] Le rôle de chaque dossier ou fichier principal est compris
+- [x] FlightPHP installé
+- [x] Une première route répond dans le navigateur
+- [x] Choix de départ : **minimal** / ~~squelette~~
+- [x] Le rôle de chaque dossier ou fichier principal est compris
 
 **Explication, en 3 lignes, du chemin parcouru par une requête (navigateur, route, réponse) :**
 
-…
+Le navigateur demande `GET /`. `public/index.php` charge l'autoload de Composer puis `app/config/bootstrap.php` (configuration, fuseau horaire, chemin des vues, routes). `app/config/routes.php` inclut `app/routes/systeme.php`, où `Flight::route('GET /', …)` associe l'adresse à la fonction qui rend la vue `provisoire` dans le gabarit `layouts/principal`, renvoyé en HTML.
 
 ---
 
