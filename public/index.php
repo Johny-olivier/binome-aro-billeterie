@@ -1,5 +1,6 @@
 <?php
 session_start();
+require __DIR__ . '/../app/helpers.php';   // <-- LIGNE À AJOUTER
 /*
  * FlightPHP Framework
  * @copyright   Copyright (c) 2024, Mike Cao <mike@mikecao.com>, n0nag0n <n0nag0n@sky-9.com>

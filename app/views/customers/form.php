@@ -3,40 +3,36 @@ $isEdit = $client !== null;
 $action = $isEdit ? "/admin/customers/update/".$client['id'] : "/admin/customers/store";
 ?>
 
-<div class="max-w-2xl mx-auto">
-    <div class="mb-8">
-        <a href="/admin/customers" class="text-gray-500 hover:text-brand-600 text-sm flex items-center mb-4 transition-colors">
-            <i class="fa-solid fa-arrow-left mr-2"></i> Retour à la liste
+<div class="form-card">
+    <div style="margin-bottom:24px">
+        <a href="/admin/customers" style="color:var(--gray-500);font-size:14px;display:inline-flex;align-items:center;gap:8px;margin-bottom:16px">
+            <?= icon('arrow-left', 16) ?> Retour à la liste
         </a>
-        <h1 class="text-2xl font-bold text-gray-900"><?= $isEdit ? 'Modifier le client' : 'Nouveau client' ?></h1>
-        <p class="text-gray-500 text-sm mt-1">Remplissez les informations ci-dessous.</p>
+        <h1 class="page-title"><?= $isEdit ? 'Modifier le client' : 'Nouveau client' ?></h1>
+        <p class="page-subtitle" style="margin-bottom:0">Remplissez les informations ci-dessous.</p>
     </div>
 
-    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
-        <form method="POST" action="<?= $action ?>" class="space-y-6">
-            <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Nom complet <span class="text-red-500">*</span></label>
-                <input type="text" name="name" required value="<?= $isEdit ? htmlspecialchars($client['name']) : '' ?>" 
-                       class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-500 outline-none transition-all">
-            </div>
-            <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Téléphone</label>
-                <input type="text" name="phone" value="<?= $isEdit ? htmlspecialchars($client['phone']) : '' ?>" 
-                       class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-500 outline-none transition-all">
-            </div>
-            <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
-                <input type="email" name="email" value="<?= $isEdit ? htmlspecialchars($client['email']) : '' ?>" 
-                       class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-500 outline-none transition-all">
-            </div>
-            
-            <div class="pt-4 flex items-center justify-end space-x-3 border-t border-gray-100">
-                <a href="/admin/customers" class="px-5 py-2.5 text-gray-600 font-medium hover:bg-gray-100 rounded-xl transition-colors">Annuler</a>
-                <button type="submit" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-500 text-white font-medium rounded-xl transition-colors shadow-lg shadow-brand-500/30">
-                    <?= $isEdit ? 'Enregistrer les modifications' : 'Créer le client' ?>
-                </button>
-            </div>
-        </form>
+    <div class="card">
+        <div class="card-body">
+            <form method="POST" action="<?= $action ?>">
+                <div class="form-group">
+                    <label class="form-label">Nom complet <span class="required">*</span></label>
+                    <input type="text" name="name" required class="form-input" value="<?= $isEdit ? htmlspecialchars($client['name']) : '' ?>">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Téléphone</label>
+                    <input type="text" name="phone" class="form-input" value="<?= $isEdit ? htmlspecialchars($client['phone']) : '' ?>">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" class="form-input" value="<?= $isEdit ? htmlspecialchars($client['email']) : '' ?>">
+                </div>
+                <div class="form-actions">
+                    <a href="/admin/customers" class="btn btn-secondary">Annuler</a>
+                    <button type="submit" class="btn btn-primary"><?= $isEdit ? 'Enregistrer les modifications' : 'Créer le client' ?></button>
+                </div>
+            </form>
+        </div>
     </div>
 </div>
 
