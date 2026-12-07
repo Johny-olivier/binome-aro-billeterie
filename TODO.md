@@ -69,15 +69,26 @@ Ce document définit l'intégralité des fonctionnalités attendues pour l'appli
 - [ ] `DashboardController` : Requêtes SQL pour le CA du jour et les commandes en cours.
 - [ ] Vue : `dashboard/index.php` avec un graphique (ex: ventes par catégorie).
 
-### 📝 Recherche (Partie A)
-- [ ] *Comment stocker un mot de passe en sécurité ?*
-- [ ] *Session ou jeton (JWT) : quelle différence ?*
-- [ ] *Pagination côté client ou côté serveur ?*
-- [ ] *Contraste minimal recommandé et taille des zones tactiles.*
+# Note de recherche - Partie A (Socle & Sécurité)
 
+## 1. Comment stocker un mot de passe en sécurité ?
+Il ne faut jamais stocker un mot de passe en clair. Il faut utiliser une fonction de hachage lente et salée. En PHP, la fonction native `password_hash()` avec l'algorithme `PASSWORD_BCRYPT` est recommandée. Elle génère un "sel" (salt) aléatoire de manière automatique, ce qui protège contre les attaques par table de correspondance (rainbow tables). La vérification se fait ensuite avec `password_verify()`.
+*Source : PHP.net - `password_hash` (https://www.php.net/manual/fr/function.password-hash.php)*
+
+## 2. Session ou jeton (JWT) : quelle différence ?
+Une session est "stateful" : les données de l'utilisateur sont stockées sur le serveur, et le client ne reçoit qu'un identifiant (cookie `PHPSESSID`). Un jeton (JWT) est "stateless" : les données sont stockées côté client et signées cryptographiquement. Pour ce projet (monolithe FlightPHP sans API externe), la session PHP native est plus simple, plus sécurisée par défaut et parfaitement adaptée.
+*Source : MDN Web Docs - HTTP Cookies & Sessions (https://developer.mozilla.org/fr/docs/Web/HTTP/Cookies)*
+
+## 3. Pagination côté client ou côté serveur ?
+La pagination côté serveur est recommandée. Elle consiste à utiliser les clauses SQL `LIMIT` et `OFFSET` pour ne récupérer que les données nécessaires à l'affichage d'une page. La pagination côté client charge toutes les données en une fois via JavaScript, ce qui surcharge le réseau et la mémoire du navigateur si la base de données grandit. Pour une application de gestion, le serveur est indispensable.
+*Source : FlightPHP Documentation - Database (https://docs.flightphp.com/learn/database)*
+
+## 4. Contraste minimal recommandé et taille des zones tactiles.
+Selon les normes d'accessibilité WCAG (niveau AA), le ratio de contraste minimal entre le texte et son arrière-plan doit être de **4.5:1** (pour le texte normal). Pour les zones tactiles (boutons, liens), la taille minimale recommandée est de **44x44 pixels** afin de garantir une bonne ergonomie sur les écrans mobiles et pour les personnes ayant des troubles moteurs.
+*Source : W3C - WCAG 2.1 (https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html) & Apple Human Interface Guidelines (https://developer.apple.com/design/human-interface-guidelines/)*
 ---
 
-## 🧑‍💻 4. Partie B (Ton binôme) : Ventes, Produits & UX
+## 🧑‍💻 4. Partie B () : Ventes, Produits & UX
 
 ### 🍽️ Gestion des Produits (Niveau 2)
 - [ ] `ProductModel` & `CategoryModel` : CRUD complet.

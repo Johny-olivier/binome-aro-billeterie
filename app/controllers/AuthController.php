@@ -17,36 +17,27 @@ class AuthController {
     }
 
     public function login() {
-        // 1. Vérifier si les données arrivent bien du formulaire
-        $email = Flight::request()->data->email ?? null;
-        $password = Flight::request()->data->password ?? null;
+        $email = Flight::request()->data->email;
+        $password = Flight::request()->data->password;
         
-        if (!$email || !$password) {
-            die("❌ ERREUR : Le formulaire n'envoie pas l'email ou le mot de passe. Vérifie les attributs 'name' dans ton HTML.");
-        }
-
-        // 2. Vérifier si l'utilisateur existe dans la base
         $userModel = new UserModel(Flight::db());
         $user = $userModel->findByEmail($email);
 
-        if (!$user) {
-            die("❌ ERREUR : Aucun utilisateur trouvé avec l'email : " . htmlspecialchars($email) . ". Vérifie l'orthographe dans la base SQLite.");
-        }
-
-        // 3. Vérifier le mot de passe
-        // (Si tu as mis "1234 ers;" comme mot de passe pour jean@mail.com, tape EXACTEMENT ça)
-        if (password_verify($password, $user['password'])) {
-            
-            // Si on arrive ici, c'est que le mot de passe est bon !
+        if ($user && password_verify($password, $user['password'])) {
             $_SESSION['user_id'] = $user['id'];
             $_SESSION['user_role'] = $user['role'];
             
-            // Redirection vers le dashboard
-            Flight::redirect('/admin/dashboard');
+            // --- REDIRECTION SELON LE RÔLE ---
+            if (in_array($user['role'], ['gestionnaire', 'administrateur'])) {
+                // Gestionnaires et admins → Dashboard
+                Flight::redirect('/admin/dashboard');
+            } else {
+                // Utilisateurs normaux (serveurs) → Liste des clients
+                Flight::redirect('/admin/customers');
+            }
             
         } else {
-            // Si le mot de passe ne correspond pas
-            die("❌ ERREUR : Mot de passe incorrect pour " . htmlspecialchars($email) . ". <br>Hash attendu en base : " . $user['password']);
+            Flight::render('auth/login', ['error' => 'Identifiants incorrects']);
         }
     }
 
