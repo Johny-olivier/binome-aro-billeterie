@@ -13,7 +13,7 @@
 | ETU 2 (numéro étudiant du membre 2) | ETU4275 |
 | Contexte choisi (gargote, papeterie, autre) | Billeterie |
 | Nom du projet | BilleterieApp |
-| Adresse du dépôt Git | Dépôt local (remote à ajouter) |
+| Adresse du dépôt Git | https://github.com/Johny-olivier/binome-aro-billeterie.git |
 
 **Légende des statuts :** `À faire` · `En cours` · `Terminé` · `Bloqué`
 
@@ -42,7 +42,7 @@
 - [x] `.gitignore` en place (au minimum `vendor/`)
 - [x] Règles de travail écrites (branches, messages de commit)
 
-**Répartition du travail pour cette étape :** B1 (ETU004282) : dépôt, `.gitignore`, règles, structure et premier commit. B2 (ETU4275) : clone et branche d'essai, dès que le remote est disponible.
+**Répartition du travail pour cette étape :** B1 (ETU004282) : dépôt, `.gitignore`, règles, structure, remote GitHub poussé (`main` et `dev`). B2 (hectorfresh) : accepter l'invitation, cloner et pousser une branche d'essai.
 
 **Difficultés rencontrées :** …
 
