@@ -1,0 +1,11 @@
+vendor/
+app/config/config.php
+storage/base/*.sqlite
+storage/logs/*
+!storage/logs/.gitkeep
+storage/courriels/*
+!storage/courriels/.gitkeep
+.env
+.idea/
+.vscode/
+*.log
