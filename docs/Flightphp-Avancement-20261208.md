@@ -119,7 +119,7 @@
 | Profil infos | nom 2–80 ; e-mail valide + unique hors soi ; e-mail différent exige `current_password` + `password_verify` ; `_token` ; `current_user` ; **aucun `role`, `id`, `user_id`, `password`, `deleted_at`, `is_admin`** | erreurs proches ; aucune élévation ; informations conservées ; `_token` |
 | Profil mot de passe | `old_password` + `password_verify` ; `new_password` ≥8 + différent ancien + `new_password_confirm` ; `_token` ; `session_regenerate_id(true)` | ancien incorrect ; nouveau court ; nouveau identique ; confirmation différente |
 | Création compte admin | nom 2–80 ; e-mail valide + unique ; mot de passe ≥8 ; rôle `utilisateur|gestionnaire|administrateur` ; `_token` ; admin | rôle ; e-mail ; mot de passe ; nom ; saisie conservée |
-| Changement rôle compte admin | id existant ; rôle liste blanche ; `_token` ; admin ; pas auto-rétrogradation admin ; pas retrait dernier admin | choisir rôle valide ; compte introuvable ; action non autorisée |
+| Changement rôle compte admin | id existant ; rôle liste blanche ; `_token` ; admin ; pas modifier son propre rôle | Ce rôle n’est pas valide ; compte introuvable ; vous ne pouvez pas modifier votre propre rôle |
 | Suppression + restauration + purge | confirmation + `_token` + droits ; `deleted_at` ; `restore` ; purge admin ; purge bloquée si données liées ; produit commandes intactes ; client commandes bloquantes ; catégorie produits bloquants | confirmation claire ; données liées ; introuvable ; accès refusé |
 
 ---
@@ -175,7 +175,7 @@ WHERE date(created_at) BETWEEN ? AND ?;
 
 ## Étape 8 : Navigation et retours à l'utilisateur
 
-- [x] Fil d'Ariane sur les écrans de détail et de formulaire
+- [x] Fil d’Ariane sur les écrans de détail et de formulaire
 - [x] Retour arrière et rafraîchissement sans perte de contexte
 - [x] Message de succès et d'erreur après chaque action
 - [x] Indicateur de chargement ou retour visuel après une action
