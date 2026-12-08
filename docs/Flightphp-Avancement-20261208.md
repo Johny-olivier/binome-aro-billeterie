@@ -59,7 +59,7 @@
 | Création et modification d'un produit (prix, stock, catégorie) | [x] | 08/12/2026 | Johny-olivier (ETU004282) |
 | Droits : lecture pour l'utilisateur, écriture pour le gestionnaire | [x] | 08/12/2026 | Johny-olivier (ETU004282) |
 
-**Choix de modélisation justifiés (clés étrangères, contraintes sur le prix et le stock) :** `categories.id` PK + `products.category_id` FK `ON DELETE RESTRICT`, `products.id`, `name`, `description`, `price NUMERIC CHECK(price >= 0)`, `stock INTEGER CHECK(stock >= 0)`, `category_id`, `deleted_at`. Prix acceptés 0..99 999, 2 décimales, virgule serveur, stock entier 0..99 999. Catégorie nom `COLLATE NOCASE UNIQUE`, 2–60, pas de doublon ; produit nom 2–120, description ≤500, catégorie active. Catégorie suppression logique + restauration ; suppression bloquée si produits rattachés ; produit suppression logique + restauration + purge admin si aucune commande. Prix produit modifiable sans réécrire `order_lines.unit_price`. Utilisateur lecture ; gestionnaire + admin écriture ; CSRF + serveur. Voir `docs/MODELE_DONNEES.md`.
+**Choix de modélisation justifiés (clés étrangères, contraintes sur le prix et le stock) :** `categories.id`, `products.category_id`. FK `ON DELETE RESTRICT`. `price NUMERIC CHECK(price >= 0)`, `stock INTEGER CHECK(stock >= 0)`. Prix acceptés 0..99 999, stock entier 0..99 999. Catégorie nom unique, produit nom 2–120. Catégorie + produit suppression logique + restauration. Suppression bloquée si données liées. Prix produit modifiable sans réécrire `order_lines.unit_price`. Utilisateur lecture ; gestionnaire + admin écriture. Voir `docs/modele-donnees.md`.
 
 ---
 
@@ -78,7 +78,7 @@
 
 **Explication en 3 lignes : comment le total d'une commande est calculé et pourquoi le prix unitaire est copié :** `order_lines` contient `product_id`, `quantity`, `unit_price`; `orders.total = SUM(quantity * unit_price)`, recalculé serveur dans transaction à chaque création / modification de ligne ; totaux + validation + insertion atomiques. `unit_price` recopie `products.price` au moment de l'enregistrement pour conserver l'historique et rendre les ventes passées insensibles aux changements de prix, suppression logique ou renommage produit.
 
-**Test réalisé pour vérifier la règle des droits (exemple : un utilisateur ouvre la commande d'un autre) et résultat :** Comptes `serveur`, `serveuse`, `gerant`, `admin`. Utilisateur ouvre `/admin/orders/@id`, modification, annulation, statut commande autrui, `customer`, `user`, id injection, POST non CSRF, produit inactif, transition invalide. **Résultat : `require_order_access` → `/403`, `require_manager` → `/403`, CSRF → 403, `notFound` → 404, état + propriétaire revérifiés serveur, aucune mutation.** Gestionnaire + admin autorisés. Commande déjà `validated`, `delivered`, `cancelled` ne peut être modifiée ; commande `delivered`/`cancelled` ne peut être annulée.
+**Test réalisé pour vérifier la règle des droits (exemple : un utilisateur ouvre la commande d'un autre) et résultat :** Comptes `serveur`, `serveuse`, `gerant`, `admin`. Accès commande autrui, modification, annulation, statut, POST CSRF, produit inactif, transition invalide, injection. `/403`. `/404`. Aucune mutation. Gestionnaire + admin autorisés. `draft→validated→delivered`. `draft` / `validated→cancelled`. `delivered` / `cancelled`.
 
 ---
 
@@ -132,7 +132,7 @@
 - [x] Suppression définitive réservée à l'administrateur
 - [x] Règle appliquée aux données liées (blocage, cascade ou autre) documentée
 
-**Règle choisie pour les données liées et justification :** **Blocage**, pas cascade ni orphelins. Client purge bloquée si `orders` référence le client ; produit purge bloquée si `order_lines` référence le produit (`ON DELETE RESTRICT`, `hasOrderLines`) ; catégorie suppression + purge bloquées si `products` référence la catégorie (`ON DELETE RESTRICT`, `hasProducts`). Suppression logique préserve historique + données liées + `unit_price`. `order_lines.order_id ON DELETE CASCADE` réservé suppression d'une commande, **non exposé** ; commandes non soft-deleted, annulation si permise. `PRAGMA foreign_keys`, `foreign_key_check`. Produit retiré de la vente, commandes passées intactes. Admin purge seulement si données liées absentes.
+**Règle choisie pour les données liées et justification :** Blocage, pas cascade ni orphelins. Client purge bloquée si `orders`. Produit purge bloquée si `order_lines`. Catégorie suppression + purge bloquées si `products`. `ON DELETE RESTRICT`. Contrôles applicatifs. Suppression logique préserve historique + `unit_price`. `order_lines.order_id ON DELETE CASCADE` réservé commande, non exposé. Commandes annulées si permises. Admin purge si données liées absentes.
 
 ---
 
@@ -169,7 +169,7 @@ WHERE date(created_at) BETWEEN ? AND ?;
 - [x] Aucun champ « rôle » accepté dans une requête de profil
 - [x] Test réalisé pour vérifier que le rôle ne peut pas être modifié depuis le profil
 
-**Résultat du test :** POST `/admin/profile` avec `role`, `is_admin`, `id`, `user_id`, `password`, `deleted_at`, `role=administrateur`, `is_admin=1`, injection `role=administrateur`. Rôle relu SQLite **inchangé**. Seul `AdminUserController::updateRole` lit + valide `role`, réservé `require_admin`. Profil ne modifie que `name`, `email`, `current_password` + `old_password`, `new_password`, `new_password_confirm`, `_token`, `username` hidden pour compatibilité navigateur. `user_id` vient `current_user`, jamais POST. Autres modifications nécessitant vérification : changer e-mail → mot de passe actuel ; changer mot de passe → ancien + confirmation + régénération session ; rôle → admin ; suppression définitive → admin + confirmation + liens + re-saisie éventuelle. **Résultat global : test vert, aucune modification interdite.**
+**Résultat du test :** POST `/admin/profile` avec `role`, `is_admin`, `id`, `user_id`, `password`, `deleted_at`, `role=administrateur`, `is_admin=1`. Rôle relu SQLite inchangé. Seul `AdminUserController::updateRole`, admin, modifie un rôle valide. Profil ne lit que nom, e-mail, mots de passe, `_token`. Pas d'élévation. Test global vert.
 
 ---
 
@@ -183,7 +183,7 @@ WHERE date(created_at) BETWEEN ? AND ?;
 - [x] Aucune trace technique affichée à l'utilisateur
 - [x] Messages accompagnés d'un texte ou d'une icône, pas seulement de la couleur
 
-**Écrans testés avec le bouton « retour » du navigateur et le rafraîchissement :** connexion/inscription/logout ; dashboard + périodes + état vide ; listes + filtres + tri + recherche + pagination + corbeille ; détails client/produit/commande + ids ; formulaires client/produit/catégorie/commande + erreurs + corrections ; commande brouillon + statuts + annulation + confirmations ; profil + password ; comptes ; 403/404/500 ; mobile + desktop. **Post/Redirect/Get** après mutations ; erreurs 422 renvoient saisie ; PRG + rafraîchissement sans renvoi ; `_token` nouveau au rendu ; query + page + filtres + tris conservés ; `data-loading`, `aria-busy`, `disabled`, `data-dismiss-flash`, `.flash`, `.field-error`, `.empty-state`, `.confirm-card`, `.breadcrumb`, `.order-steps`. `render_error_page`, `notFound`, `/403`, `/404`, `/500`, pas de détail technique.
+**Écrans testés avec le bouton « retour » du navigateur et le rafraîchissement :** Connexion, inscription, logout, dashboard, listes, détails, formulaires, commandes, statuts, annulation, profil, comptes, 403/404/500, mobile + desktop. PRG. Erreurs 422 renvoient saisie. Paramètres + filtres + tri + page conservés. Flash + loading + disabled + `aria-busy`. `render_error_page`, `notFound`. Pas de détail technique.
 
 ---
 
@@ -195,7 +195,7 @@ WHERE date(created_at) BETWEEN ? AND ?;
 - [x] Affichage correct sur téléphone
 - [ ] Parcours « prendre une commande » testé auprès d'au moins une personne extérieure au binôme
 
-**Remarques de la personne qui a testé et corrections apportées :** **Test externe non réalisé** ; aucun retour inventé. Tests internes : `docs/MAQUETTES.md`. Corrections apportées suite aux tests automatiques + navigateur + rendu DOM : contraste `--ink-muted` `#948779`→`#77695b` (mieux que 4,5:1) ; overflow `.period-switch` ; cibles `.table-link`, `.sort-link`, `.breadcrumb a`, `.link-arrow`, `.btn`, `.nav-link`, `.logout-button`, `.btn--sm`, champs 44 px ; favicon ; `aria` form + validation + rendu + double envoi ; `render_error_page`, `Flight::halt`, `Flight::render`, status FlightPHP ; titre `Gargotte` sans doublon ; catégorie restauration + purge ; profil accès admin ; mobile nav + topbar.
+**Remarques de la personne qui a testé et corrections apportées :** Test externe non réalisé. Aucun retour inventé. Corrections suite tests automatiques + Playwright + DOM + responsive + contraste. `--ink-muted` `#948779`→`#77695b`. `.period-switch`. Cibles + champs 44 px. Favicon. CSRF + validation + anti double. FlightPHP render + halt + status. Catégorie + profil + mobile.
 
 ---
 
@@ -203,9 +203,9 @@ WHERE date(created_at) BETWEEN ? AND ?;
 
 - [x] Dépôt Git propre, avec un historique de commits lisible
 - [x] `README` à jour (installation, lancement, comptes de démonstration)
-- [x] `schema.sql` et `seed.sql` à jour (`base/schema.sql`, `base/seed.sql` + `bin/install.php`, `docs/MODELE_DONNEES.md`)
-- [x] Maquettes et charte ajoutées au dépôt (`docs/maquettes`, `docs/MAQUETTES.md`, `docs/CHARTE_GRAPHIQUE.md`)
-- [x] Note de recherche complète, sources incluses (`docs/RECHERCHE.md`, sources HTTP vérifiées + cahier des charges `docs/sujet`, test externe + relecture humaine séparés)
+- [x] `schema.sql` et `seed.sql` à jour (`base/schema.sql`, `base/seed.sql` + `bin/install.php`, `docs/modele-donnees.md`)
+- [x] Maquettes et charte ajoutées au dépôt (`docs/maquettes`, `docs/maquettes.md`, `docs/charte-graphique.md`)
+- [x] Note de recherche complète, sources incluses (`docs/recherche.md`, sources HTTP vérifiées + cahier des charges `docs/sujet`, test externe + relecture humaine séparés)
 
 **Scénario de démonstration réalisé sans erreur :**
 
@@ -226,13 +226,15 @@ WHERE date(created_at) BETWEEN ? AND ?;
 
 Une ligne par usage significatif (génération de code, correction d'erreur, explication, idée de conception).
 
+L'assistance IA a servi ponctuellement : explications, aide à la conception, correction, tests et amélioration de certaines parties. Elle n'a pas produit tout le projet. Les choix et les vérifications ont été revus. Outil indiqué : `OpenCode`. Ce qui a été vérifié par les membres reste séparé de ce qui n'est pas vérifiable.
+
 | Étape | Outil utilisé | Demande faite (résumée) | Vérification effectuée | Modifications apportées au résultat |
 |---|---|---|---|---|
 | 1–10 | OpenCode | Compléter Gargotte : socle sécurité + rôles + clients + catégories + produits + commandes + listes + formulaires + suppression + dashboard + profil + UX + design + Manrope + docs + tests + Git. | `php -l` ; `php bin/install.php` / `--force` ; `PRAGMA integrity_check` + `foreign_key_check` ; suite HTTP + Playwright + contraste + responsive + CSRF + rôle + validation + états + rendu. | Correctifs appliqués après relecture des hunks + tests + rendu ; code généré compris + testé ; sources web vérifiées ; rien d'inventé. |
 | 1 | OpenCode | Créer schéma + seed + installer + socle FlightPHP + auth + routes + layout + sécurité. | Requêtes DB + smoke routes + session + CSRF + middleware + test création + login + rôles. | Séparation `bin/install.php`, `base/schema.sql`, `base/seed.sql`, contrôleurs/modèles/vues ; corrections `Flight::halt`, `notFound`, render, status. |
 | 2–5 | OpenCode | Produits + commandes + total + tri + recherche + filtres + validation + suppression logique + restauration + purge + tests. | Tests positifs + négatifs + transitions + liens + total SQL + perf 1 000 clients + corbeille + injection + CSRF + accès. | Fusion `OrderModel`, `ProductModel`, `CategoryModel`, `OrderController`, `ProductController`, `CategoryController`, vues ; corrections. |
-| 6–8 | OpenCode | Dashboard + profil + navigation + UX + design + responsive + charte + maquettes + police Manrope. | SQL ↔ liste ↔ dashboard ; périodes ; contraste mesuré ; cibles ; clavier structurel ; `document.fonts` ; scroll 375/768/1024 ; screenshots. | `app/views`, `public/css`, `public/js`, `public/fonts`, `docs/CHARTE_GRAPHIQUE.md`, `docs/MAQUETTES.md`, `docs/maquettes`, corrections contraste/overflow/titre/favicon. |
-| 10 | OpenCode | Nettoyage + documentation + suivi + trackers + recherche + Git branching par lots. | `git diff`, `git status`, `git log`, backup, lint + tests + reset DB + checklist. | `README`, `docs/RECHERCHE.md`, `docs/MODELE_DONNEES.md`, deux trackers, `.gitignore`, legacy retiré ; commits `feat/fix/docs/chore`, merge `dev`, `main`. |
+| 6–8 | OpenCode | Dashboard + profil + navigation + UX + design + responsive + charte + maquettes + police Manrope. | SQL ↔ liste ↔ dashboard ; périodes ; contraste mesuré ; cibles ; clavier structurel ; `document.fonts` ; scroll 375/768/1024 ; screenshots. | `app/views`, `public/css`, `public/js`, `public/fonts`, `docs/charte-graphique.md`, `docs/maquettes.md`, `docs/maquettes`, corrections contraste/overflow/titre/favicon. |
+| 10 | OpenCode | Nettoyage + documentation + suivi + trackers + recherche + Git branching par lots. | `git diff`, `git status`, `git log`, backup, lint + tests + reset DB + checklist. | `README`, `docs/recherche.md`, `docs/modele-donnees.md`, deux trackers, `.gitignore`, legacy retiré ; commits `feat/fix/docs/chore`, merge `dev`, `main`. |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :** Une première version rendait les pages d'erreur via `Flight::render` puis concaténait ; le rendu FlightPHP écrit déjà dans le buffer, ce qui pouvait produire page vide / contenu incorrect. Vérification `curl`, `php -S`, Playwright, tests 403/404, lecture `vendor/flightphp/core`. Correction `render_error_page()` + `Flight::halt()`, rendu nettoyé. Un second cas : `http_response_code` n'a pas suffi ; vérification statuts HTTP réels puis `Flight::response()->status`. Un test initial échouait parce que le test cherchait le mauvais KPI ou la mauvaise cellule, pas parce que l'app était fausse ; correction du test, pas du produit. Source incorrecte si non trouvée `200` n'est pas utilisée comme preuve de contenu ; contenu est extrait.
 
@@ -261,7 +263,7 @@ Une ligne par séance de travail.
 
 ## Bilan du binôme
 
-**Points réussis :** Tous les besoins niveau 1 + niveau 2 vérifiés ; app complète ; tests 65 + scénario + catégorie + perf + Playwright + WCAG + responsive + SQLite + injection + reset + docs + sources ; Manrope + design. Scénario de démonstration finale listé dans `docs/MAQUETTES.md`. **Aucune erreur restante connue.**
+**Points réussis :** Tous les besoins niveau 1 + niveau 2 vérifiés ; app complète ; tests 65 + scénario + catégorie + perf + Playwright + WCAG + responsive + SQLite + injection + reset + docs + sources ; Manrope + design. Scénario de démonstration finale listé dans `docs/maquettes.md`. **Aucune erreur restante connue.**
 
 **Difficultés principales du projet :** Combinaison de modifications non commitées + legacy ; dépôt remote rename + branche `dev` héritée à contourner (création locale `dev` depuis `main`, **pas** merge `origin/dev`) ; scinder les lots par fichiers / hunks sans toucher travail d'autrui + backup ; rendu sans vision image + test externe indisponible. FlightPHP `notFound` + output buffering + `halt` ; `PdoWrapper` ; SQLite `UNIQUE` + FK + transactions + transitions ; commandes + montants + produit `unit_price` + totaux ; validation + CSRF + session + rôle + propriété ; contraste + responsive + overflow ; recherche sources + aucune source inventée.
 

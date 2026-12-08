@@ -44,7 +44,7 @@ Ce document définit l'intégralité des fonctionnalités attendues pour l'appli
 
 ### 📝 C. Documentation & Démonstration
 - [ ] Rédiger le `README.md` (installation, choix techniques justifiés).
-- [ ] Compiler les recherches de chaque membre dans un fichier `RECHERCHE.md`.
+- [ ] Compiler les recherches de chaque membre dans un fichier `recherche.md`.
 - [ ] **Préparer le scénario de démo** : s'inscrire -> créer client -> créer commande -> filtrer -> tenter action interdite -> supprimer -> dashboard.
 
 ---
