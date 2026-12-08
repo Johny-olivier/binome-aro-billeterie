@@ -75,8 +75,8 @@ Le navigateur envoie méthode + URL + éventuels champs ; FlightPHP compare à `
 ## Étape 4 : Cahier des charges et note de recherche
 
 - [ ] Cahier des charges lu par les deux membres — membre 1 OK ; relecture membre 2 non vérifiable dans cette session
-- [x] Rôles et droits de chaque rôle définis (tableau ci-dessous + `docs/RECHERCHE.md`)
-- [x] Réponses aux pistes de recherche commencées + `docs/RECHERCHE.md` sourcé
+- [x] Rôles et droits de chaque rôle définis (tableau ci-dessous + `docs/recherche.md`)
+- [x] Réponses aux pistes de recherche commencées + `docs/recherche.md` sourcé
 
 **Droits par rôle :**
 
@@ -104,20 +104,20 @@ Le navigateur envoie méthode + URL + éventuels champs ; FlightPHP compare à `
 | Authentification et autorisation : quelle différence ? Où vérifier les droits ? | Authentification = identité ; autorisation = permission. Vérifications `require_login`, `require_manager`, `require_admin`, `require_order_access`, `is_manager`, `is_admin`, rôles en liste blanche + propriété + état + CSRF **côté serveur**, pas seulement menu/bouton ; tentative par identifiant refusée. | OWASP Authorization https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html ; FlightPHP Security https://docs.flightphp.com/learn/security |
 | Que désigne une route ? Comment traiter une adresse inexistante ? | Route = méthode + schéma + gestionnaire ; groupes + `@id` + middleware. Adresse inconnue → 404 humaine ; id inexistant/supprimé → 404 ; refus → 403 ; erreur → 500 sans détail. Post/Redirect/Get, fil d’Ariane, retour + contexte. | FlightPHP Routing https://docs.flightphp.com/learn/routing ; NN/g Breadcrumbs https://www.nngroup.com/articles/breadcrumbs/ ; Post/Redirect/Get https://en.wikipedia.org/wiki/Post/Redirect/Get |
 
-Détails + sources complémentaires + autres pistes (liste, détail, formulaire, suppression, tableau de bord, profil, retour, design, N+1, recherche/filtres/tri) : `docs/RECHERCHE.md`.
+Détails + sources complémentaires + autres pistes (liste, détail, formulaire, suppression, tableau de bord, profil, retour, design, N+1, recherche/filtres/tri) : `docs/recherche.md`.
 
 ---
 
 ## Étape 5 : Modèle de données et base SQLite
 
 - [x] Attributs, types, clés et contraintes définis pour chaque entité
-- [x] Schéma du modèle dessiné (`docs/MODELE_DONNEES.md`, Mermaid ER)
+- [x] Schéma du modèle dessiné (`docs/modele-donnees.md`, Mermaid ER)
 - [x] Fichier `schema.sql` écrit (`base/schema.sql`)
 - [x] Fichier `seed.sql` avec des données de démonstration (`base/seed.sql`)
 - [x] Base SQLite créée à partir des scripts (`php bin/install.php`, `php bin/install.php --force`)
 - [x] Connexion PDO fonctionnelle (`PdoWrapper`, SQLite, `PRAGMA foreign_keys`, `busy_timeout`, `integrity_check`, `foreign_key_check`)
 
-**Entités retenues et choix importants (clés, contraintes, suppression logique ou non) :** User, Customer, Category, Product, Order, OrderLine. Clés PK/FK ; `UNIQUE`, `CHECK`, `NOT NULL`, `COLLATE NOCASE`, FK `ON DELETE RESTRICT`, `order_lines.order_id ON DELETE CASCADE`, index. `deleted_at` customers/categories/products. `orders.status` `draft|validated|delivered|cancelled` ; `order_lines.unit_price` recopié ; total recalculé transaction. Voir `docs/MODELE_DONNEES.md`.
+**Entités retenues et choix importants (clés, contraintes, suppression logique ou non) :** User, Customer, Category, Product, Order, OrderLine. Clés PK/FK ; `UNIQUE`, `CHECK`, `NOT NULL`, `COLLATE NOCASE`, FK `ON DELETE RESTRICT`, `order_lines.order_id ON DELETE CASCADE`, index. `deleted_at` customers/categories/products. `orders.status` `draft|validated|delivered|cancelled` ; `order_lines.unit_price` recopié ; total recalculé transaction. Voir `docs/modele-donnees.md`.
 
 **Difficultés rencontrées :** Legacy squelette + schémas `base/produit.sql`, `database/schema.sql`, `database/database.db`, vues obsolètes retirés ; SQLite ignore + untrack `database.db` ; `base/schema.sql` + `base/seed.sql` canoniques. `PDO::query` vs `PdoWrapper`, erreurs explicites, rendu strict.
 
@@ -137,7 +137,7 @@ Détails + sources complémentaires + autres pistes (liste, détail, formulaire,
 
 **Choix techniques justifiés (organisation du code, gestion des erreurs, validation) :** Contrôleurs FlightPHP séparés `CustomerController`, modèle PDO `CustomerModel`, vues `customers/*`, helpers partagés. Requêtes préparées + tri liste blanche + échappement `e()`, validation serveur + CSRF + rôles, erreurs `$errors`, `$values`, `field_*`, flash + Post/Redirect/Get, 404 + 403, rendu `.table-wrap` + `.pagination`, client + commandes + purge règles. Modification/suppression/restauration purge aussi vérifiées.
 
-**Détail par fonction :** Liste triée/recherchée/filtrée + pagination + corbeille + état vide + responsive; Pagination serveur + `paginate`, `COUNT`, `LIMIT/OFFSET`, params conservés; Fiche + données liées + historique + stats + actions + fil d’Ariane + 404 id inexistant; `getById` null → `notFound` 404 humaine ; test `/admin/customers/99999`, autres ids, adresses inconnues; Nom 2–100 + téléphone + e-mail + CSRF + erreurs proches + saisie + 422 + anti double + tests; Mise à jour après vérification + données renvoyées + conflit + succès + erreurs + accès; Confirmation POST CSRF + `deleted_at` + restauration + purge admin + données liées + confirmation testée.
+**Détail par fonction :** Liste tri/recherche/filtres + pagination + corbeille + état vide. Fiche + données liées + historique + stats + actions + 404. Formulaire + validation + erreurs + saisie + CSRF + anti double. Modification + suppression + restauration + purge conditionnelle.
 
 ---
 
@@ -151,18 +151,18 @@ Détails + sources complémentaires + autres pistes (liste, détail, formulaire,
 | Protection des pages selon le rôle | [x] | 08/12/2026 | Johny-olivier (ETU004282) |
 | Contrôle des droits sur chaque route | [x] | 08/12/2026 | Johny-olivier (ETU004282) |
 
-**Test de sécurité réalisé (exemple : changer l'identifiant dans l'adresse) et résultat :** Requête `/admin/orders/4`, `/admin/orders/99999`, `/admin/customers/1/purge`, `/admin/users`, accès commande d'un autre, POST CSRF absent, transition interdite, injection `role`, `is_admin`, `user_id`, `id`, `password`, `deleted_at`, mauvais mot de passe, tentative création produit/catégorie/client suppression selon rôle. Résultat : **refus serveur clair `/403`, `/404`, `422` ; message connexion « Trop de tentatives » après 5 échecs ; aucune élévation ni mutation interdite ; aucun accès données d'autrui hors droits.** Comptes `serveur`, `serveuse`, `gerant`, `admin`.
+**Test de sécurité réalisé (exemple : changer l'identifiant dans l'adresse) et résultat :** Id inexistant, accès par identifiant, commande d'un autre, POST CSRF absent, transition interdite, injection `role`, action interdite. Refus `/403`, `/404`, `422`. Aucune élévation ni mutation. Comptes `serveur`, `serveuse`, `gerant`, `admin`.
 
 ---
 
 ## Étape 8 : Maquettes et retours visuels
 
-- [x] Croquis ou maquettes des écrans principaux ajoutés au dépôt (`docs/maquettes/`, `docs/MAQUETTES.md`)
+- [x] Croquis ou maquettes des écrans principaux ajoutés au dépôt (`docs/maquettes/`, `docs/maquettes.md`)
 - [x] Messages de succès et d'erreur présents
 - [x] État « liste vide » présent
 - [x] Indicateur de chargement ou retour après une action
 
-**Décisions de design prises (couleurs, polices, composants) :** Charte `docs/CHARTE_GRAPHIQUE.md`. Palette terracotta `#b4452e` + crème `#f5f0e7` + noir chaud `#211c18`, accents vert/amber/rouge ; sidebar sombre ; pas violet-bleu. **Manrope** embarquée (Latin + Latin-ext + OFL) pour toutes les pages, titres + corps ; `--font-body`, `--font-display`. Boutons `.btn--primary`, `.btn--secondary`, `.btn--danger` ; `.panel`, `.field`, `.custom-select`, `.table-wrap`, `.kpi`, `.chart`, `.badge`, `.flash`, `.breadcrumb`, `.empty-state`, `.confirm-card`, `.mobile-nav`, `.auth-card`. Grille 4 px, espacement, rayons, ombres, motion. Contrôle contraste mesuré + rendu 375/768/1024/1440.
+**Décisions de design prises (couleurs, polices, composants) :** Charte `docs/charte-graphique.md`. Palette terracotta + crème + noir chaud + accents. Pas violet-bleu. Manrope embarquée. Boutons `.btn--primary`, `.btn--secondary`, `.btn--danger`. Composants `.panel`, `.field`, `.custom-select`, `.table-wrap`, `.kpi`, `.chart`, `.badge`, `.flash`, `.empty-state`, `.confirm-card`, `.mobile-nav`, `.auth-card`. Grille + espacement + responsive + contraste.
 
 ---
 
@@ -198,7 +198,7 @@ Une ligne par séance de travail.
 
 ## Bilan du binôme
 
-**Points réussis :** Application complète Gargotte niveau 1 + niveau 2, sécurité, rôles, CRUD clients/produits/catégories, commandes multi-lignes + total + statuts + annulation, listes server-side + recherche + tri + filtres + pagination + corbeille + restauration + purge conditionnelle, tableau de bord + période + graphique + cohérence, profil + mot de passe + accès admin, UX + design + Manrope, DB recreate + démo + docs + tests + Git branching. **Tests :** `find app bin` lint OK ; installer + checks ; suite 65 + catégorie + perf + Playwright + contraste + responsive + injection rôle + état vide + erreurs + CSRF ; **aucune erreur restante connue**. DB remise au jeu de démonstration propre.
+**Points réussis :** Application complète niveau 1 + niveau 2. Authentification, rôles, clients, produits, catégories, commandes, listes, formulaires, suppression, tableau de bord, profil. Lint PHP, base SQLite, scénario, Playwright, responsive, contraste, injection rôle, reset, docs, Git. Aucune erreur restante connue.
 
 **Difficultés principales du projet :** Legacy contradictoire Billeterie/BilleterieApp vs Gargotte ; repo `dev` abandonnée ; FlightPHP v3 output buffering + `notFound` + `halt` + response status ; `PdoWrapper` ; rendu CSRF + validation ; SQLite order + totals + transitions ; responsive `.period-switch` overflow ; contraste `--ink-muted` ; font Manrope embarquée ; Git worktree combiné à scinder par lots + vérifier hunks + backup.
 

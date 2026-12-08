@@ -96,4 +96,4 @@ find app bin -name '*.php' -exec php -l {} \;
 php bin/install.php --force
 ```
 
-Tests réalisés avant rendu : voir `docs/Flightphp-Avancement-20260712.md`, `docs/Flightphp-Avancement-20261208.md` et `docs/RECHERCHE.md`.
+Tests réalisés avant rendu : voir `docs/Flightphp-Avancement-20260712.md`, `docs/Flightphp-Avancement-20261208.md` et `docs/recherche.md`.
