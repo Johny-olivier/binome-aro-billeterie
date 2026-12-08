@@ -173,7 +173,7 @@ Détails + sources complémentaires + autres pistes (liste, détail, formulaire,
 - [x] Base SQLite créée par script + `schema.sql` + `seed.sql`
 - [x] Liste des clients affichée depuis la base
 
-**Adresse du dernier commit : …**
+**Adresse du dernier commit :** SHA local `13821f9ae551051765246cf5e92ede92f7ba08d2` (branche `feat/suivi-avancement`, non poussé) ; adresse distante après push : https://github.com/Johny-olivier/binome-aro-gargotte/commit/13821f9ae551051765246cf5e92ede92f7ba08d2
 
 ---
 
