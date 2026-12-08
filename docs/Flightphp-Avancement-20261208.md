@@ -218,7 +218,7 @@ WHERE date(created_at) BETWEEN ? AND ?;
 - [x] Consulter le tableau de bord et vérifier la cohérence des totaux avec les listes
 - [x] Changer son mot de passe en saisissant l'ancien
 
-**Adresse du dernier commit :** SHA local `13821f9ae551051765246cf5e92ede92f7ba08d2` (branche `feat/suivi-avancement`, non poussé) ; adresse distante après push : https://github.com/Johny-olivier/binome-aro-gargotte/commit/13821f9ae551051765246cf5e92ede92f7ba08d2
+**Adresse du dernier commit :** SHA local `c98910b5edc312d3f100bd94f593e48f2857e0b2` (branche `feat/suivi-avancement`, non poussé) ; adresse distante après push : https://github.com/Johny-olivier/binome-aro-gargotte/commit/c98910b5edc312d3f100bd94f593e48f2857e0b2
 
 ---
 
