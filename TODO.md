@@ -16,16 +16,16 @@ Le tableau ci-dessous présente les actions autorisées pour chaque type d'utili
 
 | Action | Visiteur | Utilisateur (Serveur) | Gestionnaire (Gérant) | Administrateur |
 | :--- | :---: | :---: | :---: | :---: |
-| Voir la page de connexion | ✅ | ✅ | ✅ | ✅ |
-| Se connecter / S'inscrire | ✅ | ✅ | ✅ | ✅ |
-| Voir le tableau de bord | ❌ | ❌ | ✅ | ✅ |
-| Créer / Modifier un client | ❌ | ✅ | ✅ | ✅ |
-| Supprimer un client | ❌ | ❌ | ✅ | ✅ |
-| Voir les produits (carte) | ❌ | ✅ | ✅ | ✅ |
-| Créer / Modifier un produit | ❌ | ❌ | ✅ | ✅ |
-| Créer une commande | ❌ | ✅ | ✅ | ✅ |
-| Changer le statut / Supprimer une commande | ❌ | ❌ | ✅ | ✅ |
-| Gérer les comptes utilisateurs | ❌ | ❌ | ❌ | ✅ |
+| Voir la page de connexion | Oui | Oui | Oui | Oui |
+| Se connecter / S'inscrire | Oui | Oui | Oui | Oui |
+| Voir le tableau de bord | Non | Non | Oui | Oui |
+| Créer / Modifier un client | Non | Oui | Oui | Oui |
+| Supprimer un client | Non | Non | Oui | Oui |
+| Voir les produits (carte) | Non | Oui | Oui | Oui |
+| Créer / Modifier un produit | Non | Non | Oui | Oui |
+| Créer une commande | Non | Oui | Oui | Oui |
+| Changer le statut / Supprimer une commande | Non | Non | Oui | Oui |
+| Gérer les comptes utilisateurs | Non | Non | Non | Oui |
 
 ---
 
