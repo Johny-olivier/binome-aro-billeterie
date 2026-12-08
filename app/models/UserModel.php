@@ -1,22 +1,93 @@
 <?php
+
 namespace app\models;
 
-class UserModel {
+class UserModel
+{
     private $db;
 
-    public function __construct($db){
+    public function __construct($db)
+    {
         $this->db = $db;
     }
 
-    public function findByEmail($email) {
-        $stmt = $this->db->prepare("SELECT * FROM users WHERE email = ?");
+    public function findByEmail(string $email): ?array
+    {
+        $stmt = $this->db->prepare('SELECT * FROM users WHERE email = ?');
         $stmt->execute([$email]);
-        return $stmt->fetch();
+        $user = $stmt->fetch();
+        return $user ?: null;
     }
 
-    public function create($email, $password, $role = 'utilisateur') {
-        $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
-        $stmt = $this->db->prepare("INSERT INTO users (email, password, role) VALUES (?, ?, ?)");
-        return $stmt->execute([$email, $hashedPassword, $role]);
+    public function findById(int $id): ?array
+    {
+        $stmt = $this->db->prepare('SELECT * FROM users WHERE id = ?');
+        $stmt->execute([$id]);
+        $user = $stmt->fetch();
+        return $user ?: null;
+    }
+
+    public function create(string $name, string $email, string $plainPassword, string $role = 'utilisateur'): int
+    {
+        $stmt = $this->db->prepare(
+            'INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)'
+        );
+        $stmt->execute([
+            $name,
+            $email,
+            password_hash($plainPassword, PASSWORD_BCRYPT),
+            $role,
+        ]);
+        return (int) $this->db->lastInsertId();
+    }
+
+    public function updateProfile(int $id, string $name, string $email): bool
+    {
+        $stmt = $this->db->prepare(
+            "UPDATE users SET name = ?, email = ?, updated_at = datetime('now', 'localtime') WHERE id = ?"
+        );
+        return $stmt->execute([$name, $email, $id]);
+    }
+
+    public function updatePassword(int $id, string $plainPassword): bool
+    {
+        $stmt = $this->db->prepare(
+            "UPDATE users SET password = ?, updated_at = datetime('now', 'localtime') WHERE id = ?"
+        );
+        return $stmt->execute([password_hash($plainPassword, PASSWORD_BCRYPT), $id]);
+    }
+
+    public function updateRole(int $id, string $role): bool
+    {
+        $stmt = $this->db->prepare(
+            "UPDATE users SET role = ?, updated_at = datetime('now', 'localtime') WHERE id = ?"
+        );
+        return $stmt->execute([$role, $id]);
+    }
+
+    public function all(): array
+    {
+        return $this->db->query(
+            'SELECT id, name, email, role, created_at FROM users ORDER BY role DESC, name ASC'
+        )->fetchAll();
+    }
+
+    public function countByRole(string $role): int
+    {
+        $stmt = $this->db->prepare('SELECT COUNT(*) FROM users WHERE role = ?');
+        $stmt->execute([$role]);
+        return (int) $stmt->fetchColumn();
+    }
+
+    public function emailExists(string $email, ?int $exceptId = null): bool
+    {
+        if ($exceptId !== null) {
+            $stmt = $this->db->prepare('SELECT COUNT(*) FROM users WHERE email = ? AND id <> ?');
+            $stmt->execute([$email, $exceptId]);
+        } else {
+            $stmt = $this->db->prepare('SELECT COUNT(*) FROM users WHERE email = ?');
+            $stmt->execute([$email]);
+        }
+        return (int) $stmt->fetchColumn() > 0;
     }
 }

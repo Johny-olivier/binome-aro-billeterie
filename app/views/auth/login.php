@@ -1,42 +1,53 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Connexion - Gargotte</title>
-    <link rel="stylesheet" href="/css/style.css">
-</head>
-<body>
-<div class="auth-page">
-    <div class="auth-visual">
-        <div class="logo">🍽️</div>
-        <h1>Bienvenue à la Gargotte</h1>
-        <p>Gérez vos clients, votre carte et vos commandes en toute simplicité.</p>
-    </div>
-    <div class="auth-form-side">
-        <div class="auth-box">
-            <h2>Connexion</h2>
-            <p class="subtitle">Entrez vos identifiants pour accéder à votre espace.</p>
+<?php
+$globalError = $errors['global'] ?? '';
+?>
+<div class="auth-shell">
+    <section class="auth-card" aria-labelledby="titre-connexion">
+        <a class="auth-brand" href="/">
+            <span class="brand-mark" aria-hidden="true">G</span>
+            <span class="brand-text">
+                <strong><?= e(app_name()) ?></strong>
+                <small>Gestion du restaurant</small>
+            </span>
+        </a>
 
-            <?php if (!empty($error)): ?>
-                <div class="alert alert-error"><?= icon('exclamation', 18) ?> <?= $error ?></div>
-            <?php endif; ?>
-
-            <form method="POST" action="/login">
-                <div class="form-group">
-                    <label class="form-label">Adresse email</label>
-                    <input type="email" name="email" required class="form-input" placeholder="vous@exemple.fr">
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Mot de passe</label>
-                    <input type="password" name="password" required class="form-input" placeholder="••••••••">
-                </div>
-                <button type="submit" class="auth-submit">Se connecter</button>
-            </form>
-
-            <p class="auth-footer">Pas encore de compte ? <a href="/register">Créer un compte</a></p>
+        <div class="auth-heading">
+            <p class="eyebrow">Espace équipe</p>
+            <h1 id="titre-connexion">Connexion</h1>
+            <p>Entrez vos identifiants pour retrouver votre service.</p>
         </div>
-    </div>
+
+        <?php if ($globalError !== ''): ?>
+            <div class="alert alert--error" role="alert">
+                <?= icon('alert-triangle', 19) ?>
+                <span><?= e($globalError) ?></span>
+            </div>
+        <?php endif; ?>
+
+        <form method="POST" action="/login" class="auth-form" data-loading>
+            <?= csrf_field() ?>
+            <div class="field">
+                <label class="field__label" for="email">Adresse e-mail</label>
+                <input class="field__input<?= field_class($errors, 'email') ?>" type="email" id="email" name="email"
+                       value="<?= old_value($values, 'email') ?>" autocomplete="username" required
+                       placeholder="vous@gargotte.fr"<?= field_describedby($errors, 'email') ?>>
+                <?= field_error($errors, 'email') ?>
+            </div>
+
+            <div class="field">
+                <label class="field__label" for="password">Mot de passe</label>
+                <input class="field__input<?= field_class($errors, 'password') ?>" type="password" id="password" name="password"
+                       autocomplete="current-password" required<?= field_describedby($errors, 'password') ?>>
+                <?= field_error($errors, 'password') ?>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--block auth-submit" data-loading-label="Connexion…">
+                Se connecter
+            </button>
+        </form>
+
+        <p class="auth-footer">Pas encore de compte ? <a href="/register">Créer un compte</a></p>
+        <p class="auth-note"><?= icon('lock', 14) ?> Connexion sécurisée, mots de passe hachés.</p>
+    </section>
+    <p class="auth-legal"><?= e(app_name()) ?> · Application de gestion · ITUniversity</p>
 </div>
-</body>
-</html>
