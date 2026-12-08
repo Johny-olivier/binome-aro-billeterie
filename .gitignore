@@ -3,3 +3,11 @@ vendor/
 app/config/config.php
 composer.lock
 .runway-creds.json
+# Base de données locale et journaux
+database/*.sqlite
+database/*.db
+database/*.sqlite3
+storage/logs/
+
+# Captures et logs d'automatisation
+.playwright-mcp/
