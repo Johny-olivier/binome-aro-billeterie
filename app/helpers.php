@@ -302,7 +302,7 @@ function page(string $view, array $data = []): void
     Flight::render('layout', array_merge($data, ['content' => $content]));
 }
 
-/** Fil d'Ariane : [['label' => 'Clients', 'url' => '/admin/customers'], ...]. */
+/** Fil d’Ariane : [['label' => 'Clients', 'url' => '/admin/customers'], ...]. */
 function breadcrumbs(array $items): string
 {
     if ($items === []) {

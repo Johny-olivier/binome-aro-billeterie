@@ -7,7 +7,7 @@ Rendus réels (Playwright, navigateur Chromium, base réinstallée `php bin/inst
 | Écran | Fichier | Largeur | Contenu vérifié |
 |---|---|---|---|
 | Connexion | `login-desktop.png`, `login-mobile.png` | 1440 / 375 | Carte centrée, e-mail, mot de passe, CSRF caché, erreurs, inscription, marque Gargotte, page connexion |
-| Tableau de bord | `dashboard-desktop.png`, `dashboard-mobile.png` | 1440 / 375 | KPIs, période, aujourd'hui, graphique barres, commandes à traiter, navigation, fil d'ariane, responsive sans overflow |
+| Tableau de bord | `dashboard-desktop.png`, `dashboard-mobile.png` | 1440 / 375 | KPIs, période, aujourd'hui, graphique barres, commandes à traiter, navigation, fil d’Ariane, responsive sans overflow |
 | Commandes | `orders-list-desktop.png` | 1440 | Filtres, tri, recherche, pagination, statuts, KPIs, actions, responsive vérifiée 375/768/1024 en test DOM |
 | Nouvelle commande | `order-form-desktop.png`, `order-form-mobile.png` | 1440 / 375 | Client, produits multiples, quantités, `unit_price`, sous-totaux, total auto, ajouter/retirer, enregistrer brouillon, erreurs, mobile |
 | Clients | `customers-list-desktop.png` | 1440 | Recherche, tri, pagination, création lien, corbeille (gestionnaire+), actions, détail/formulaire vérifiés |
@@ -23,7 +23,7 @@ Rendus réels (Playwright, navigateur Chromium, base réinstallée `php bin/inst
 3. Choisir **Jean Dupont**.
 4. Ajouter **Soupe du jour** quantité 1 + **Steak frites** quantité 1 (ou plusieurs lignes) ; vérifier prix unitaire recopié, sous-total, total auto (ex. `13,50 €`, `15,50 €`, `31,00 €` selon choix), suppression de ligne, ajout ligne.
 5. Vérifier qu'une ligne vide est permise seulement si entièrement vide ; quantité invalide → erreur + saisie conservée ; produit inexistant/inactif → refus.
-6. Enregistrer le brouillon → Post/Redirect/Get vers `/admin/orders/@id`, flash succès, fil d'ariane, statut **Brouillon**, total serveur identique.
+6. Enregistrer le brouillon → Post/Redirect/Get vers `/admin/orders/@id`, flash succès, fil d’Ariane, statut **Brouillon**, total serveur identique.
 7. Modifier le brouillon (données renvoyées) ; enregistrer.
 8. Gestionnaire/admin : **Valider la commande** → **Validée** ; **Marquer comme livrée** → **Livrée** ; transition inverse refusée. Utilisateur non gestionnaire sur commande autrui → **Accès refusé**.
 9. Annuler (gestionnaire/admin) un brouillon ou une validée avec confirmation ; commande livrée/annulée ne peut plus évoluer.
