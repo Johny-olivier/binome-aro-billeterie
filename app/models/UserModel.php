@@ -41,12 +41,36 @@ class UserModel
         return (int) $this->db->lastInsertId();
     }
 
+    public function createPreferenceRow(int $id): void
+    {
+        $this->db->prepare(
+            "INSERT OR IGNORE INTO user_preferences (user_id, locale, notifications_enabled, updated_at)
+             VALUES (?, 'fr', 1, datetime('now', 'localtime'))"
+        )->execute([$id]);
+    }
+
     public function updateProfile(int $id, string $name, string $email): bool
     {
-        $stmt = $this->db->prepare(
-            "UPDATE users SET name = ?, email = ?, updated_at = datetime('now', 'localtime') WHERE id = ?"
-        );
+        $current = $this->findById($id);
+        $emailChanged = $current !== null && strcasecmp((string) $current['email'], $email) !== 0;
+        if ($emailChanged) {
+            $stmt = $this->db->prepare(
+                "UPDATE users SET name = ?, email = ?, email_verified_at = NULL, updated_at = datetime('now', 'localtime') WHERE id = ?"
+            );
+        } else {
+            $stmt = $this->db->prepare(
+                "UPDATE users SET name = ?, email = ?, updated_at = datetime('now', 'localtime') WHERE id = ?"
+            );
+        }
         return $stmt->execute([$name, $email, $id]);
+    }
+
+    public function markEmailVerified(int $id): bool
+    {
+        $stmt = $this->db->prepare(
+            "UPDATE users SET email_verified_at = datetime('now', 'localtime'), updated_at = datetime('now', 'localtime') WHERE id = ?"
+        );
+        return $stmt->execute([$id]);
     }
 
     public function updatePassword(int $id, string $plainPassword): bool
@@ -68,7 +92,7 @@ class UserModel
     public function all(): array
     {
         return $this->db->query(
-            'SELECT id, name, email, role, created_at FROM users ORDER BY role DESC, name ASC'
+            'SELECT id, name, email, role, email_verified_at, created_at FROM users ORDER BY role DESC, name ASC'
         )->fetchAll();
     }
 

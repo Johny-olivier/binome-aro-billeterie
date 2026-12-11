@@ -35,6 +35,11 @@ $router->group('', function (Router $router) use ($app) {
     $router->get('/register', [AuthController::class, 'registerForm']);
     $router->post('/register', [AuthController::class, 'register']);
     $router->post('/logout', [AuthController::class, 'logout']);
+    $router->get('/forgot-password', [AuthController::class, 'forgotForm']);
+    $router->post('/forgot-password', [AuthController::class, 'forgot']);
+    $router->get('/reset-password', [AuthController::class, 'resetForm']);
+    $router->post('/reset-password', [AuthController::class, 'reset']);
+    $router->get('/verify-email', [AuthController::class, 'verifyEmail']);
 
     // Pages d'erreur directes
     $router->get('/403', function () use ($app) {
@@ -98,6 +103,9 @@ $router->group('', function (Router $router) use ($app) {
         $router->post('/orders/@id:[0-9]+/status', [OrderController::class, 'status']);
         $router->get('/orders/@id:[0-9]+/cancel', [OrderController::class, 'cancelConfirm']);
         $router->post('/orders/@id:[0-9]+/cancel', [OrderController::class, 'cancel']);
+
+        $router->get('/verification-email', [AuthController::class, 'verifyNotice']);
+        $router->post('/verification-email/resend', [AuthController::class, 'resendVerification']);
 
         // Profil
         $router->get('/profile', [ProfileController::class, 'index']);

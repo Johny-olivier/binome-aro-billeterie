@@ -473,3 +473,85 @@ function pagination_links(array $pagination): string
 
     return $html . '</ul></nav>';
 }
+
+
+/**
+ * Écrit une action sensible dans le journal.
+ * Aucun mot de passe ni jeton ne passe ici : seulement action, entité et libellé.
+ */
+function audit(string $action, ?string $entityType = null, ?int $entityId = null, ?string $description = null, ?int $actorId = null, ?string $actorName = null): void
+{
+    try {
+        $user = current_user();
+        $model = new \app\models\AuditLogModel(Flight::db());
+        $model->log(
+            $actorId ?? ($user['id'] ?? null),
+            $actorName ?? ($user['name'] ?? 'Visiteur'),
+            $action,
+            $entityType,
+            $entityId,
+            $description
+        );
+    } catch (Throwable) {
+        // Le journal ne doit jamais empêcher l'action utilisateur.
+    }
+}
+
+/** Envoi simulé : le lien est écrit dans un fichier local, hors dossier public. */
+function send_simulated_email(string $to, string $subject, string $link): void
+{
+    $directory = dirname(__DIR__) . '/storage/logs';
+    if (!is_dir($directory)) {
+        mkdir($directory, 0775, true);
+    }
+    $line = date('Y-m-d H:i:s') . ' | To: ' . $to . ' | Subject: ' . $subject . ' | Link: ' . $link . "\n";
+    file_put_contents($directory . '/emails.log', $line, FILE_APPEND);
+}
+
+/** Langue courante de l'interface (français ou anglais). */
+function current_locale(): string
+{
+    $locale = (string) ($_SESSION['user_locale'] ?? 'fr');
+    return $locale === 'en' ? 'en' : 'fr';
+}
+
+/** Libellé principal traduit, pour la navigation et les boutons du layout. */
+function t(string $key): string
+{
+    static $labels = [
+        'fr' => [
+            'activity' => 'Activité',
+            'dashboard' => 'Tableau de bord',
+            'orders' => 'Commandes',
+            'customers' => 'Clients',
+            'menu' => 'La carte',
+            'account' => 'Compte',
+            'profile' => 'Mon profil',
+            'accounts' => 'Comptes',
+            'trash' => 'Corbeille',
+            'journal' => 'Journal',
+            'signout' => 'Se déconnecter',
+            'management' => 'Gestion du restaurant',
+            'table' => 'Tableau',
+            'card' => 'Carte',
+        ],
+        'en' => [
+            'activity' => 'Activity',
+            'dashboard' => 'Dashboard',
+            'orders' => 'Orders',
+            'customers' => 'Customers',
+            'menu' => 'Menu',
+            'account' => 'Account',
+            'profile' => 'My profile',
+            'accounts' => 'Accounts',
+            'trash' => 'Trash',
+            'journal' => 'Journal',
+            'signout' => 'Sign out',
+            'management' => 'Restaurant management',
+            'table' => 'Dashboard',
+            'card' => 'Menu',
+        ],
+    ];
+
+    return $labels[current_locale()][$key] ?? $key;
+}

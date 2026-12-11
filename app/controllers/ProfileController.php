@@ -2,6 +2,7 @@
 
 namespace app\controllers;
 
+use app\models\TokenModel;
 use app\models\UserModel;
 use flight\Engine;
 use Flight;
@@ -70,9 +71,19 @@ class ProfileController
             return;
         }
 
+        $emailChanged = strcasecmp($email, (string) $user['email']) !== 0;
         $model->updateProfile((int) $user['id'], $name, $email);
         $_SESSION['user_name'] = $name;
-        flash('success', 'Votre profil a été mis à jour.');
+        if ($emailChanged) {
+            $_SESSION['email_verified_at'] = null;
+            $token = (new TokenModel(Flight::db(), 'verification'))->create((int) $user['id'], 1440);
+            $host = trim((string) ($_SERVER['HTTP_HOST'] ?? 'localhost:8000'));
+            $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+            send_simulated_email($email, 'Vérifiez votre nouvelle adresse e-mail Gargotte', $scheme . '://' . $host . '/verify-email?token=' . $token);
+            flash('success', 'Votre profil a été mis à jour. Vérifiez votre nouvelle adresse e-mail pour continuer.');
+        } else {
+            flash('success', 'Votre profil a été mis à jour.');
+        }
         Flight::redirect('/admin/profile');
     }
 
