@@ -23,6 +23,10 @@ $canWrite = is_manager();
     </div>
 <?php endif; ?>
 
+<?php if (!empty($low_stock)): ?>
+    <div class="banner banner--warning" role="status"><?= icon('alert-triangle', 20) ?><div><strong>Stock bas uniquement.</strong><span>Produits dont le stock est de 5 ou moins.</span></div><div class="banner__actions"><a class="btn btn--secondary btn--sm" href="<?= e(query_url(['stock_bas' => null, 'page' => 1])) ?>">Tout voir</a></div></div>
+<?php endif; ?>
+
 <form class="toolbar toolbar--wrap" method="GET" action="/admin/products" role="search">
     <?php if ($trash): ?><input type="hidden" name="corbeille" value="1"><?php endif; ?>
     <input type="hidden" name="sort" value="<?= e($sort) ?>">

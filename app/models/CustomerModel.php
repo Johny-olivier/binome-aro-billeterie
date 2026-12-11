@@ -45,6 +45,13 @@ class CustomerModel
         return (int) $stmt->fetchColumn();
     }
 
+    public function trashed(): array
+    {
+        return $this->db->query(
+            'SELECT * FROM customers WHERE deleted_at IS NOT NULL ORDER BY deleted_at DESC, name ASC'
+        )->fetchAll();
+    }
+
     public function allActive(): array
     {
         return $this->db->query(

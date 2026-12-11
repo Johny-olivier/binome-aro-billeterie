@@ -25,10 +25,11 @@ class ProductController
         $direction = (string) (Flight::request()->query->direction ?? 'asc');
         $page = max(1, (int) (Flight::request()->query->page ?? 1));
         $trash = is_manager() && (int) (Flight::request()->query->corbeille ?? 0) === 1;
+        $lowStock = (int) (Flight::request()->query->stock_bas ?? 0) === 1;
 
         $model = new ProductModel(Flight::db());
         $categoryModel = new CategoryModel(Flight::db());
-        $total = $model->count($search, $categoryId, $trash);
+        $total = $model->count($search, $categoryId, $trash, $lowStock);
         $pagination = paginate($total, $page, 8);
         $products = $model->paginate(
             $search,
@@ -37,7 +38,8 @@ class ProductController
             $direction,
             $pagination['per_page'],
             $pagination['offset'],
-            $trash
+            $trash,
+            $lowStock
         );
 
         page('products/list', [
@@ -54,6 +56,7 @@ class ProductController
             'sort' => $sort,
             'direction' => $direction,
             'trash' => $trash,
+            'low_stock' => $lowStock,
             'pagination' => $pagination,
         ]);
     }
@@ -122,6 +125,7 @@ class ProductController
 
         $model = new ProductModel(Flight::db());
         $id = $model->create($data['values']);
+        audit('product_created', 'product', $id, 'Produit créé : ' . $data['values']['name']);
         flash('success', 'Le produit « ' . $data['values']['name'] . ' » a été ajouté à la carte.');
         Flight::redirect('/admin/products/' . $id);
     }
@@ -167,6 +171,7 @@ class ProductController
         }
 
         $model->update((int) $id, $data['values']);
+        audit('product_updated', 'product', (int) $id, 'Produit modifié : ' . $data['values']['name']);
         flash('success', 'Le produit « ' . $data['values']['name'] . ' » a été mis à jour.');
         Flight::redirect('/admin/products/' . $id);
     }
@@ -210,6 +215,7 @@ class ProductController
         }
 
         $model->softDelete((int) $id);
+        audit('product_deleted', 'product', (int) $id, 'Produit retiré de la carte : ' . $product['name']);
         flash('success', 'Le produit « ' . $product['name'] . ' » a été retiré de la carte.');
         Flight::redirect('/admin/products');
     }
@@ -226,6 +232,7 @@ class ProductController
         }
 
         $model->restore((int) $id);
+        audit('product_restored', 'product', (int) $id, 'Produit restauré : ' . $product['name']);
         flash('success', 'Le produit « ' . $product['name'] . ' » a été restauré.');
         Flight::redirect('/admin/products/' . $id);
     }
@@ -279,6 +286,7 @@ class ProductController
         }
 
         $model->forceDelete((int) $id);
+        audit('product_purged', 'product', (int) $id, 'Produit supprimé définitivement : ' . $product['name']);
         flash('success', 'Le produit « ' . $product['name'] . ' » a été supprimé définitivement.');
         Flight::redirect('/admin/products?corbeille=1');
     }

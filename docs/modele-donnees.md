@@ -1,6 +1,10 @@
 # Modèle de données — Gargotte
 
-Schéma canonique : `base/schema.sql`. Données de démonstration : `base/seed.sql`. Installation : `php bin/install.php`. SQLite : `database/gargotte.sqlite` (non commité).
+Schéma canonique : `base/schema.sql`. Données de démonstration : `base/seed.sql`. Installation : `php bin/install.php`. SQLite : `database/gargotte.sqlite` (non commité). Après une mise à jour du schéma, relancez `php bin/install.php --force`.
+
+Niveau 3 : tables ajoutées `password_reset_tokens`, `email_verification_tokens`, `audit_logs`, `order_status_history` et `user_preferences`. Colonne ajoutée sur `users` : `email_verified_at`.
+
+Les jetons sont stockés hachés (SHA-256 du jeton aléatoire). Un jeton sert une fois et expire : 30 minutes pour un mot de passe, 24 heures pour une vérification d'adresse. `audit_logs` garde l'utilisateur, l'action, l'entité concernée et une courte description. Aucun mot de passe ni jeton n'y est écrit.
 
 ## Diagramme (Mermaid ER)
 
@@ -64,6 +68,11 @@ erDiagram
         int quantity
         numeric unit_price
     }
+    PASSWORD_RESET_TOKENS ||--o{ USERS : "appartient à"
+    EMAIL_VERIFICATION_TOKENS ||--o{ USERS : "appartient à"
+    AUDIT_LOGS }o--|| USERS : "écrit par"
+    ORDER_STATUS_HISTORY }o--|| ORDERS : "concerne"
+    USER_PREFERENCES ||--|| USERS : "préférences de"
 ```
 
 ## Attributs, types, clés, contraintes, choix

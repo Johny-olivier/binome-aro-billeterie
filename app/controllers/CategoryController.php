@@ -47,7 +47,8 @@ class CategoryController
         }
 
         $model = new CategoryModel(Flight::db());
-        $model->create($name);
+        $id = $model->create($name);
+        audit('category_created', 'category', $id, 'Catégorie créée : ' . $name);
         flash('success', 'La catégorie « ' . $name . ' » a été créée.');
         Flight::redirect('/admin/categories');
     }
@@ -72,6 +73,7 @@ class CategoryController
         }
 
         $model->update((int) $id, $name);
+audit('category_updated', 'category', (int) $id, 'Catégorie modifiée.');
         flash('success', 'La catégorie a été mise à jour.');
         Flight::redirect('/admin/categories');
     }
@@ -125,6 +127,7 @@ class CategoryController
         }
 
         $model->softDelete((int) $id);
+        audit('category_deleted', 'category', (int) $id, 'Catégorie placée dans la corbeille : ' . $category['name']);
         flash('success', 'La catégorie « ' . $category['name'] . ' » a été supprimée.');
         Flight::redirect('/admin/categories');
     }
@@ -141,6 +144,7 @@ class CategoryController
         }
 
         $model->restore((int) $id);
+        audit('category_restored', 'category', (int) $id, 'Catégorie restaurée : ' . $category['name']);
         flash('success', 'La catégorie « ' . $category['name'] . ' » a été restaurée.');
         Flight::redirect('/admin/categories');
     }
@@ -195,6 +199,7 @@ class CategoryController
         }
 
         $model->forceDelete((int) $id);
+        audit('category_purged', 'category', (int) $id, 'Catégorie supprimée définitivement : ' . $category['name']);
         flash('success', 'La catégorie « ' . $category['name'] . ' » a été supprimée définitivement.');
         Flight::redirect('/admin/categories?corbeille=1');
     }

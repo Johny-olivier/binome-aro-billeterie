@@ -58,6 +58,27 @@
     </dl>
 </section>
 
+
+<?php if (!empty($notifications_enabled)): ?>
+<section class="section-block" aria-label="Alertes">
+    <div class="section-head"><div><h2>Alertes</h2><p>Stock bas (5 ou moins) et commandes validées depuis plus de 2 heures.</p></div></div>
+    <?php if ($stock_bas === [] && $commandes_retard === []): ?>
+        <div class="banner banner--success" role="status"><?= icon('check-circle', 20) ?><div><strong>Aucune alerte.</strong><span>Les stocks sont suffisants et aucune commande validée n’est en retard.</span></div></div>
+    <?php else: ?>
+        <div class="alert-list">
+            <?php foreach ($stock_bas as $produit): ?>
+                <div class="banner banner--warning" role="status"><?= icon('alert-triangle', 20) ?><div><strong>Stock bas : <?= e($produit['name']) ?></strong><span><?= (int) $produit['stock'] ?> restant(s) · <?= e($produit['category_name']) ?></span></div><div class="banner__actions"><a class="btn btn--secondary btn--sm" href="/admin/products?stock_bas=1&sort=stock&direction=asc">Voir les produits</a></div></div>
+            <?php endforeach; ?>
+            <?php foreach ($commandes_retard as $retard): ?>
+                <div class="banner banner--danger" role="status"><?= icon('clock', 20) ?><div><strong>Commande en retard #<?= (int) $retard['id'] ?></strong><span><?= e($retard['customer_name']) ?> · validée le <?= e(date_fr($retard['created_at'], true)) ?></span></div><div class="banner__actions"><a class="btn btn--secondary btn--sm" href="/admin/orders?retard=1&statut=validated">Voir les commandes</a></div></div>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
+</section>
+<?php else: ?>
+<p class="muted">Alertes désactivées dans vos préférences.</p>
+<?php endif; ?>
+
 <section class="panel">
     <div class="panel__head">
         <div>

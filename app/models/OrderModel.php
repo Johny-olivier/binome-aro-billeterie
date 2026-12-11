@@ -136,6 +136,7 @@ class OrderModel
             $orderId = (int) $this->db->lastInsertId();
 
             $this->writeLines($orderId, $quantities);
+            $this->insertHistory($orderId, null, 'draft', $userId, $now);
             $this->db->commit();
             return $orderId;
         } catch (\Throwable $exception) {
@@ -172,24 +173,75 @@ class OrderModel
         }
     }
 
-    public function updateStatus(int $orderId, string $status): bool
+    public function updateStatus(int $orderId, string $status, ?int $userId = null): bool
     {
         if (!in_array($status, self::STATUSES, true)) {
             return false;
         }
-        $stmt = $this->db->prepare(
-            "UPDATE orders SET status = ?, updated_at = datetime('now', 'localtime') WHERE id = ?"
-        );
-        return $stmt->execute([$status, $orderId]);
+        $order = $this->getById($orderId);
+        if ($order === null || !self::canTransition((string) $order['status'], $status)) {
+            return false;
+        }
+        $old = (string) $order['status'];
+        $this->db->beginTransaction();
+        try {
+            $stmt = $this->db->prepare(
+                "UPDATE orders SET status = ?, updated_at = datetime('now', 'localtime') WHERE id = ?"
+            );
+            $stmt->execute([$status, $orderId]);
+            $this->insertHistory($orderId, $old, $status, $userId, date('Y-m-d H:i:s'));
+            $this->db->commit();
+            return true;
+        } catch (\Throwable $exception) {
+            $this->db->rollBack();
+            throw $exception;
+        }
     }
 
-    public function cancel(int $orderId): bool
+    public function cancel(int $orderId, ?int $userId = null): bool
+    {
+        $order = $this->getById($orderId);
+        if ($order === null || !in_array($order['status'], ['draft', 'validated'], true)) {
+            return false;
+        }
+        $old = (string) $order['status'];
+        $this->db->beginTransaction();
+        try {
+            $stmt = $this->db->prepare(
+                "UPDATE orders SET status = 'cancelled', updated_at = datetime('now', 'localtime')
+                 WHERE id = ? AND status IN ('draft', 'validated')"
+            );
+            $ok = $stmt->execute([$orderId]);
+            if ($ok) {
+                $this->insertHistory($orderId, $old, 'cancelled', $userId, date('Y-m-d H:i:s'));
+            }
+            $this->db->commit();
+            return $ok;
+        } catch (\Throwable $exception) {
+            $this->db->rollBack();
+            throw $exception;
+        }
+    }
+
+    public function getHistory(int $orderId): array
     {
         $stmt = $this->db->prepare(
-            "UPDATE orders SET status = 'cancelled', updated_at = datetime('now', 'localtime')
-             WHERE id = ? AND status IN ('draft', 'validated')"
+            'SELECT h.*, u.name AS changed_by_name
+             FROM order_status_history h
+             LEFT JOIN users u ON u.id = h.changed_by
+             WHERE h.order_id = ?
+             ORDER BY h.created_at ASC, h.id ASC'
         );
-        return $stmt->execute([$orderId]);
+        $stmt->execute([$orderId]);
+        return $stmt->fetchAll();
+    }
+
+    private function insertHistory(int $orderId, ?string $oldStatus, string $newStatus, ?int $userId, string $now): void
+    {
+        $stmt = $this->db->prepare(
+            'INSERT INTO order_status_history (order_id, old_status, new_status, changed_by, created_at) VALUES (?, ?, ?, ?, ?)'
+        );
+        $stmt->execute([$orderId, $oldStatus, $newStatus, $userId, $now]);
     }
 
     public function forCustomer(int $customerId, int $limit = 10, ?int $onlyUserId = null): array
@@ -294,6 +346,17 @@ class OrderModel
         return $stmt->fetchAll();
     }
 
+    public function lateOrders(): array
+    {
+        return $this->db->query(
+            "SELECT o.id, o.created_at, o.total, c.name AS customer_name
+             FROM orders o JOIN customers c ON c.id = o.customer_id
+             WHERE o.status = 'validated'
+               AND datetime(o.created_at) <= datetime('now', 'localtime', '-2 hours')
+             ORDER BY o.created_at ASC"
+        )->fetchAll();
+    }
+
     public function pending(int $limit = 6): array
     {
         $stmt = $this->db->prepare(
@@ -377,6 +440,10 @@ class OrderModel
         if ($onlyUserId !== null) {
             $conditions[] = 'o.user_id = ?';
             $params[] = $onlyUserId;
+        }
+
+        if (!empty($filters['late'])) {
+            $conditions[] = "o.status = 'validated' AND datetime(o.created_at) <= datetime('now', 'localtime', '-2 hours')";
         }
 
         $status = (string) ($filters['status'] ?? '');

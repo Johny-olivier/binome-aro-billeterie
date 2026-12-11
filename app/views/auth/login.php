@@ -46,6 +46,7 @@ $globalError = $errors['global'] ?? '';
             </button>
         </form>
 
+        <p class="auth-footer"><a href="/forgot-password">Mot de passe oublié ?</a></p>
         <p class="auth-footer">Pas encore de compte ? <a href="/register">Créer un compte</a></p>
         <p class="auth-note"><?= icon('lock', 14) ?> Connexion sécurisée, mots de passe hachés.</p>
     </section>

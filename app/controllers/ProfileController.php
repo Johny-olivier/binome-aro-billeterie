@@ -2,6 +2,8 @@
 
 namespace app\controllers;
 
+use app\models\PreferenceModel;
+use app\models\TokenModel;
 use app\models\UserModel;
 use flight\Engine;
 use Flight;
@@ -70,9 +72,21 @@ class ProfileController
             return;
         }
 
+        $emailChanged = strcasecmp($email, (string) $user['email']) !== 0;
         $model->updateProfile((int) $user['id'], $name, $email);
         $_SESSION['user_name'] = $name;
-        flash('success', 'Votre profil a été mis à jour.');
+        if ($emailChanged) {
+            $_SESSION['email_verified_at'] = null;
+            $token = (new TokenModel(Flight::db(), 'verification'))->create((int) $user['id'], 1440);
+            $host = trim((string) ($_SERVER['HTTP_HOST'] ?? 'localhost:8000'));
+            $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+            send_simulated_email($email, 'Vérifiez votre nouvelle adresse e-mail Gargotte', $scheme . '://' . $host . '/verify-email?token=' . $token);
+            audit('profile_updated', 'user', (int) $user['id'], 'Profil modifié, e-mail changé.');
+            flash('success', 'Votre profil a été mis à jour. Vérifiez votre nouvelle adresse e-mail pour continuer.');
+        } else {
+            audit('profile_updated', 'user', (int) $user['id'], 'Profil modifié.');
+            flash('success', 'Votre profil a été mis à jour.');
+        }
         Flight::redirect('/admin/profile');
     }
 
@@ -113,7 +127,43 @@ class ProfileController
 
         $model->updatePassword((int) $user['id'], $new);
         session_regenerate_id(true);
+        audit('password_changed', 'user', (int) $user['id'], 'Mot de passe modifié depuis le profil.');
         flash('success', 'Votre mot de passe a été modifié.');
+        Flight::redirect('/admin/profile');
+    }
+
+    public function preferences(): void
+    {
+        require_login();
+        csrf_check();
+
+        $locale = post_string('locale');
+        $notifications = post_int('notifications');
+        $errors = [];
+        if (!in_array($locale, ['fr', 'en'], true)) {
+            $errors['locale'] = 'Choisissez une langue.';
+        }
+        if (!in_array($notifications, [0, 1], true)) {
+            $errors['notifications'] = 'Choisissez si vous voulez recevoir les alertes.';
+        }
+
+        $model = new UserModel(Flight::db());
+        $user = $model->findById((int) current_user()['id']);
+        if ($user === null) {
+            Flight::redirect('/logout');
+            return;
+        }
+
+        if ($errors !== []) {
+            Flight::response()->status(422);
+            $this->render($user, ['preference_errors' => $errors]);
+            return;
+        }
+
+        (new PreferenceModel(Flight::db()))->update((int) $user['id'], $locale, $notifications);
+        $_SESSION['user_locale'] = $locale;
+        audit('preferences_updated', 'user', (int) $user['id'], 'Préférences mises à jour.');
+        flash('success', 'Vos préférences ont été enregistrées.');
         Flight::redirect('/admin/profile');
     }
 
@@ -127,6 +177,8 @@ class ProfileController
             'profile_values' => ['name' => $user['name'], 'email' => $user['email']],
             'profile_errors' => [],
             'password_errors' => [],
+            'preferences' => (new PreferenceModel(Flight::db()))->get((int) $user['id']),
+            'preference_errors' => [],
         ], $overrides);
 
         page('profile/index', $data);

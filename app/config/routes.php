@@ -5,9 +5,11 @@ use app\controllers\AuthController;
 use app\controllers\CategoryController;
 use app\controllers\CustomerController;
 use app\controllers\DashboardController;
+use app\controllers\JournalController;
 use app\controllers\OrderController;
 use app\controllers\ProductController;
 use app\controllers\ProfileController;
+use app\controllers\TrashController;
 use app\middlewares\AuthMiddleware;
 use app\middlewares\SecurityHeadersMiddleware;
 use flight\Engine;
@@ -35,6 +37,11 @@ $router->group('', function (Router $router) use ($app) {
     $router->get('/register', [AuthController::class, 'registerForm']);
     $router->post('/register', [AuthController::class, 'register']);
     $router->post('/logout', [AuthController::class, 'logout']);
+    $router->get('/forgot-password', [AuthController::class, 'forgotForm']);
+    $router->post('/forgot-password', [AuthController::class, 'forgot']);
+    $router->get('/reset-password', [AuthController::class, 'resetForm']);
+    $router->post('/reset-password', [AuthController::class, 'reset']);
+    $router->get('/verify-email', [AuthController::class, 'verifyEmail']);
 
     // Pages d'erreur directes
     $router->get('/403', function () use ($app) {
@@ -99,10 +106,17 @@ $router->group('', function (Router $router) use ($app) {
         $router->get('/orders/@id:[0-9]+/cancel', [OrderController::class, 'cancelConfirm']);
         $router->post('/orders/@id:[0-9]+/cancel', [OrderController::class, 'cancel']);
 
+        $router->get('/verification-email', [AuthController::class, 'verifyNotice']);
+        $router->post('/verification-email/resend', [AuthController::class, 'resendVerification']);
+
         // Profil
         $router->get('/profile', [ProfileController::class, 'index']);
         $router->post('/profile', [ProfileController::class, 'update']);
         $router->post('/profile/password', [ProfileController::class, 'password']);
+        $router->post('/profile/preferences', [ProfileController::class, 'preferences']);
+
+        $router->get('/journal', [JournalController::class, 'index']);
+        $router->get('/corbeille', [TrashController::class, 'index']);
 
         // Comptes (administrateur)
         $router->get('/users', [AdminUserController::class, 'index']);

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= e(current_locale()) ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,6 +10,13 @@
     <script src="/js/app.js" defer></script>
 </head>
 <body class="app-body">
+
+<div id="offline-banner" class="offline-banner" hidden role="alert">
+    <?= icon('alert-triangle', 19) ?>
+    <span id="offline-message">Connexion perdue. Votre saisie est conservée sur cette page.</span>
+    <button type="button" class="btn btn--secondary btn--sm" id="offline-retry">Réessayer</button>
+</div>
+
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 
 <?php if (is_logged_in()): ?>
@@ -20,34 +27,43 @@
             <span class="brand-mark" aria-hidden="true">G</span>
             <span class="brand-text">
                 <strong><?= e(app_name()) ?></strong>
-                <small>Gestion du restaurant</small>
+                <small><?= e(t('management')) ?></small>
             </span>
         </a>
 
         <nav class="sidebar-nav">
-            <p class="nav-heading">Activité</p>
+            <p class="nav-heading"><?= e(t('activity')) ?></p>
             <?php if (is_manager()): ?>
                 <a class="nav-link<?= $active === 'dashboard' ? ' is-active' : '' ?>" href="/admin/dashboard"<?= $active === 'dashboard' ? ' aria-current="page"' : '' ?>>
-                    <?= icon('dashboard', 19) ?><span>Tableau de bord</span>
+                    <?= icon('dashboard', 19) ?><span><?= e(t('dashboard')) ?></span>
                 </a>
             <?php endif; ?>
             <a class="nav-link<?= $active === 'orders' ? ' is-active' : '' ?>" href="/admin/orders"<?= $active === 'orders' ? ' aria-current="page"' : '' ?>>
-                <?= icon('receipt', 19) ?><span>Commandes</span>
+                <?= icon('receipt', 19) ?><span><?= e(t('orders')) ?></span>
             </a>
             <a class="nav-link<?= $active === 'customers' ? ' is-active' : '' ?>" href="/admin/customers"<?= $active === 'customers' ? ' aria-current="page"' : '' ?>>
-                <?= icon('users', 19) ?><span>Clients</span>
+                <?= icon('users', 19) ?><span><?= e(t('customers')) ?></span>
             </a>
             <a class="nav-link<?= $active === 'products' ? ' is-active' : '' ?>" href="/admin/products"<?= $active === 'products' ? ' aria-current="page"' : '' ?>>
-                <?= icon('book', 19) ?><span>La carte</span>
+                <?= icon('book', 19) ?><span><?= e(t('menu')) ?></span>
             </a>
 
-            <p class="nav-heading nav-heading--spaced">Compte</p>
+            <?php if (is_manager()): ?>
+                <a class="nav-link<?= $active === 'trash' ? ' is-active' : '' ?>" href="/admin/corbeille"<?= $active === 'trash' ? ' aria-current="page"' : '' ?>>
+                    <?= icon('trash', 19) ?><span><?= e(t('trash')) ?></span>
+                </a>
+            <?php endif; ?>
+
+            <p class="nav-heading nav-heading--spaced"><?= e(t('account')) ?></p>
             <a class="nav-link<?= $active === 'profile' ? ' is-active' : '' ?>" href="/admin/profile"<?= $active === 'profile' ? ' aria-current="page"' : '' ?>>
-                <?= icon('user', 19) ?><span>Mon profil</span>
+                <?= icon('user', 19) ?><span><?= e(t('profile')) ?></span>
             </a>
             <?php if (is_admin()): ?>
                 <a class="nav-link<?= $active === 'users' ? ' is-active' : '' ?>" href="/admin/users"<?= $active === 'users' ? ' aria-current="page"' : '' ?>>
-                    <?= icon('settings', 19) ?><span>Comptes</span>
+                    <?= icon('settings', 19) ?><span><?= e(t('accounts')) ?></span>
+                </a>
+                <a class="nav-link<?= $active === 'journal' ? ' is-active' : '' ?>" href="/admin/journal"<?= $active === 'journal' ? ' aria-current="page"' : '' ?>>
+                    <?= icon('receipt', 19) ?><span><?= e(t('journal')) ?></span>
                 </a>
             <?php endif; ?>
         </nav>
@@ -63,7 +79,7 @@
             <form method="POST" action="/logout" class="logout-form">
                 <?= csrf_field() ?>
                 <button type="submit" class="logout-button">
-                    <?= icon('logout', 17) ?><span>Se déconnecter</span>
+                    <?= icon('logout', 17) ?><span><?= e(t('signout')) ?></span>
                 </button>
             </form>
         </div>
@@ -109,17 +125,17 @@
         <nav class="mobile-nav" aria-label="Navigation mobile">
             <?php if (is_manager()): ?>
                 <a href="/admin/dashboard" class="mobile-nav__link<?= $active === 'dashboard' ? ' is-active' : '' ?>"<?= $active === 'dashboard' ? ' aria-current="page"' : '' ?>>
-                    <?= icon('dashboard', 21) ?><span>Tableau</span>
+                    <?= icon('dashboard', 21) ?><span><?= e(t('table')) ?></span>
                 </a>
             <?php endif; ?>
             <a href="/admin/customers" class="mobile-nav__link<?= $active === 'customers' ? ' is-active' : '' ?>"<?= $active === 'customers' ? ' aria-current="page"' : '' ?>>
-                <?= icon('users', 21) ?><span>Clients</span>
+                <?= icon('users', 21) ?><span><?= e(t('customers')) ?></span>
             </a>
             <a href="/admin/orders" class="mobile-nav__link<?= $active === 'orders' ? ' is-active' : '' ?>"<?= $active === 'orders' ? ' aria-current="page"' : '' ?>>
-                <?= icon('receipt', 21) ?><span>Commandes</span>
+                <?= icon('receipt', 21) ?><span><?= e(t('orders')) ?></span>
             </a>
             <a href="/admin/products" class="mobile-nav__link<?= $active === 'products' ? ' is-active' : '' ?>"<?= $active === 'products' ? ' aria-current="page"' : '' ?>>
-                <?= icon('book', 21) ?><span>Carte</span>
+                <?= icon('book', 21) ?><span><?= e(t('card')) ?></span>
             </a>
             <a href="/admin/profile" class="mobile-nav__link<?= $active === 'profile' ? ' is-active' : '' ?>"<?= $active === 'profile' ? ' aria-current="page"' : '' ?>>
                 <?= icon('user', 21) ?><span>Profil</span>
