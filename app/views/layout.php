@@ -41,6 +41,12 @@
                 <?= icon('book', 19) ?><span>La carte</span>
             </a>
 
+            <?php if (is_manager()): ?>
+                <a class="nav-link<?= $active === 'trash' ? ' is-active' : '' ?>" href="/admin/corbeille"<?= $active === 'trash' ? ' aria-current="page"' : '' ?>>
+                    <?= icon('trash', 19) ?><span>Corbeille</span>
+                </a>
+            <?php endif; ?>
+
             <p class="nav-heading nav-heading--spaced">Compte</p>
             <a class="nav-link<?= $active === 'profile' ? ' is-active' : '' ?>" href="/admin/profile"<?= $active === 'profile' ? ' aria-current="page"' : '' ?>>
                 <?= icon('user', 19) ?><span>Mon profil</span>

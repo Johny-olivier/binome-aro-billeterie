@@ -9,6 +9,7 @@ use app\controllers\JournalController;
 use app\controllers\OrderController;
 use app\controllers\ProductController;
 use app\controllers\ProfileController;
+use app\controllers\TrashController;
 use app\middlewares\AuthMiddleware;
 use app\middlewares\SecurityHeadersMiddleware;
 use flight\Engine;
@@ -114,6 +115,7 @@ $router->group('', function (Router $router) use ($app) {
         $router->post('/profile/password', [ProfileController::class, 'password']);
 
         $router->get('/journal', [JournalController::class, 'index']);
+        $router->get('/corbeille', [TrashController::class, 'index']);
 
         // Comptes (administrateur)
         $router->get('/users', [AdminUserController::class, 'index']);

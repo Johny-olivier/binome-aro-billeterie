@@ -3,6 +3,8 @@
 namespace app\controllers;
 
 use app\models\OrderModel;
+use app\models\PreferenceModel;
+use app\models\ProductModel;
 use DateTimeImmutable;
 use flight\Engine;
 use Flight;
@@ -49,6 +51,8 @@ class DashboardController
         $to = $today;
 
         $model = new OrderModel(Flight::db());
+        $preferences = (new PreferenceModel(Flight::db()))->get((int) current_user()['id']);
+        $notificationsEnabled = (bool) $preferences['notifications_enabled'];
         $summary = $model->summary($from->format('Y-m-d'), $to->format('Y-m-d'));
         $todaySummary = $model->summary($today->format('Y-m-d'), $today->format('Y-m-d'));
         $daily = $model->dailyRevenue($from->format('Y-m-d'), $to->format('Y-m-d'));
@@ -94,6 +98,9 @@ class DashboardController
             'pending_orders' => $model->pending(6),
             'chart' => $chart,
             'max_revenue' => $maxRevenue,
+            'notifications_enabled' => $notificationsEnabled,
+            'stock_bas' => $notificationsEnabled ? (new ProductModel(Flight::db()))->lowStock() : [],
+            'commandes_retard' => $notificationsEnabled ? $model->lateOrders() : [],
         ]);
     }
 }

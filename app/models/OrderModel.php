@@ -347,6 +347,17 @@ class OrderModel
         return $stmt->fetchAll();
     }
 
+    public function lateOrders(): array
+    {
+        return $this->db->query(
+            "SELECT o.id, o.created_at, o.total, c.name AS customer_name
+             FROM orders o JOIN customers c ON c.id = o.customer_id
+             WHERE o.status = 'validated'
+               AND datetime(o.created_at) <= datetime('now', 'localtime', '-2 hours')
+             ORDER BY o.created_at ASC"
+        )->fetchAll();
+    }
+
     public function pending(int $limit = 6): array
     {
         $stmt = $this->db->prepare(
@@ -430,6 +441,10 @@ class OrderModel
         if ($onlyUserId !== null) {
             $conditions[] = 'o.user_id = ?';
             $params[] = $onlyUserId;
+        }
+
+        if (!empty($filters['late'])) {
+            $conditions[] = "o.status = 'validated' AND datetime(o.created_at) <= datetime('now', 'localtime', '-2 hours')";
         }
 
         $status = (string) ($filters['status'] ?? '');
