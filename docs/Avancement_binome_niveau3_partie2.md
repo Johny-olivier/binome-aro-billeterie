@@ -159,7 +159,7 @@ Si la première demande a déjà été traitée mais que la réponse est perdue,
 - [x] Consulter le journal en tant qu'administrateur et y retrouver les actions précédentes
 - [x] Simuler une perte de connexion pendant un envoi de formulaire
 
-**Adresse du dernier commit : …**
+**Adresse du dernier commit :** SHA local `8c5c06d188c96206a3ae05fe7cf04d7da114b389` (branche `feat/documentation-niveau3`, non poussé) ; adresse distante après push : https://github.com/Johny-olivier/binome-aro-gargotte/commit/8c5c06d188c96206a3ae05fe7cf04d7da114b389
 
 ---
 

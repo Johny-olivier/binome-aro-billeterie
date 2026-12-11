@@ -154,7 +154,7 @@ La personne peut se connecter, ouvrir son profil et demander un nouveau lien. Le
 - [x] `schema.sql` et `seed.sql` à jour
 - [x] Les trois fonctions (mot de passe oublié, vérification de l'e-mail, journal) présentables en démonstration
 
-**Adresse du dernier commit : …**
+**Adresse du dernier commit :** SHA local `8c5c06d188c96206a3ae05fe7cf04d7da114b389` (branche `feat/documentation-niveau3`, non poussé) ; adresse distante après push : https://github.com/Johny-olivier/binome-aro-gargotte/commit/8c5c06d188c96206a3ae05fe7cf04d7da114b389
 
 ---
 
