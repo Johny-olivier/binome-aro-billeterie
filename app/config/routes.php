@@ -113,6 +113,7 @@ $router->group('', function (Router $router) use ($app) {
         $router->get('/profile', [ProfileController::class, 'index']);
         $router->post('/profile', [ProfileController::class, 'update']);
         $router->post('/profile/password', [ProfileController::class, 'password']);
+        $router->post('/profile/preferences', [ProfileController::class, 'preferences']);
 
         $router->get('/journal', [JournalController::class, 'index']);
         $router->get('/corbeille', [TrashController::class, 'index']);

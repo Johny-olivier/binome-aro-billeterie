@@ -2168,3 +2168,25 @@ a.pagination__link:hover {
         scroll-behavior: auto !important;
     }
 }
+
+
+.offline-banner {
+    position: fixed;
+    z-index: 80;
+    top: 12px;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: min(560px, calc(100vw - 24px));
+    padding: 12px 14px;
+    border: 1px solid rgba(178, 58, 47, 0.35);
+    border-radius: var(--radius);
+    background: var(--red-soft);
+    color: var(--ink);
+    box-shadow: var(--shadow-lg);
+    transform: translateX(-50%);
+}
+
+.offline-banner[hidden] { display: none; }
+.offline-banner span { flex: 1; font-size: 14px; }

@@ -2,6 +2,7 @@
 
 namespace app\controllers;
 
+use app\models\PreferenceModel;
 use app\models\TokenModel;
 use app\models\UserModel;
 use flight\Engine;
@@ -131,6 +132,41 @@ class ProfileController
         Flight::redirect('/admin/profile');
     }
 
+    public function preferences(): void
+    {
+        require_login();
+        csrf_check();
+
+        $locale = post_string('locale');
+        $notifications = post_int('notifications');
+        $errors = [];
+        if (!in_array($locale, ['fr', 'en'], true)) {
+            $errors['locale'] = 'Choisissez une langue.';
+        }
+        if (!in_array($notifications, [0, 1], true)) {
+            $errors['notifications'] = 'Choisissez si vous voulez recevoir les alertes.';
+        }
+
+        $model = new UserModel(Flight::db());
+        $user = $model->findById((int) current_user()['id']);
+        if ($user === null) {
+            Flight::redirect('/logout');
+            return;
+        }
+
+        if ($errors !== []) {
+            Flight::response()->status(422);
+            $this->render($user, ['preference_errors' => $errors]);
+            return;
+        }
+
+        (new PreferenceModel(Flight::db()))->update((int) $user['id'], $locale, $notifications);
+        $_SESSION['user_locale'] = $locale;
+        audit('preferences_updated', 'user', (int) $user['id'], 'Préférences mises à jour.');
+        flash('success', 'Vos préférences ont été enregistrées.');
+        Flight::redirect('/admin/profile');
+    }
+
     private function render(array $user, array $overrides = []): void
     {
         $data = array_merge([
@@ -141,6 +177,8 @@ class ProfileController
             'profile_values' => ['name' => $user['name'], 'email' => $user['email']],
             'profile_errors' => [],
             'password_errors' => [],
+            'preferences' => (new PreferenceModel(Flight::db()))->get((int) $user['id']),
+            'preference_errors' => [],
         ], $overrides);
 
         page('profile/index', $data);
