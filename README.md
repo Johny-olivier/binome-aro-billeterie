@@ -1,6 +1,6 @@
 # Gargotte
 
-Application web de gestion de restaurant : clients, catégories, produits, commandes, tableau de bord et profils, avec quatre rôles (visiteur, utilisateur, gestionnaire, administrateur).
+Application web de gestion de restaurant : clients, catégories, produits, commandes, tableau de bord, profils, journal des actions et préférences, avec quatre rôles (visiteur, utilisateur, gestionnaire, administrateur).
 
 Projet universitaire ITUniversity, réalisé en binôme :
 
@@ -56,7 +56,19 @@ Mot de passe commun : `password`
 | Utilisateur (serveur) | `serveur@gargotte.fr` | Commandes (les siennes), clients, profil |
 | Utilisateur (serveuse) | `serveuse@gargotte.fr` | Commandes (les siennes), clients, profil |
 
-L'inscription publique crée un compte **utilisateur** ; les rôles gestionnaire et administrateur s'attribuent par un administrateur.
+L'inscription publique crée un compte **utilisateur** avec une adresse non vérifiée ; les rôles gestionnaire et administrateur s'attribuent par un administrateur. Les comptes de démonstration ci-dessus ont une adresse déjà vérifiée.
+
+## E-mails simulés (niveau 3)
+
+Il n'y a pas de vrai envoi d'e-mail. Les liens de vérification et de réinitialisation sont écrits dans `storage/logs/emails.log`. Pour les ouvrir pendant la démonstration, copiez le lien du fichier dans le navigateur.
+
+Le jeton de réinitialisation est valable 30 minutes, celui de vérification 24 heures. Ils sont stockés hachés et ne servent qu'une fois. Les demandes de réinitialisation sont limitées à 3 par heure et par compte, avec le même message si l'adresse est inconnue.
+
+## Fonctions non terminées
+
+- Les libellés des pages restent en français. Seule la navigation principale est traduite en anglais dans les préférences.
+- Il n'y a pas d'envoi de vrai e-mail, seulement le fichier `storage/logs/emails.log`.
+- Pas d'audit expert d'accessibilité ni de test avec une personne extérieure au binôme.
 
 ## Structure
 
@@ -84,6 +96,9 @@ database/         base SQLite locale (non commitée)
 - Vérifications de rôle **côté serveur** sur chaque route ; un utilisateur non gestionnaire n'accède qu'à ses propres commandes.
 - Sorties échappées (`e()`), requêtes SQL préparées, tri et tris dynamiques en liste blanche.
 - Suppression logique (`deleted_at`) sur clients, catégories et produits ; suppression définitive réservée à l'administrateur.
+- Mot de passe oublié par jeton haché expirant et à usage unique ; adresse e-mail vérifiée avant accès complet (profil et vérification restent possibles).
+- Journal des actions sensibles réservé à l'administrateur, sans mot de passe ni jeton ; historique des statuts dans le détail d'une commande.
+- Alertes de stock bas et de commandes en retard sur le tableau de bord, sauf si les préférences les désactivent.
 - En-têtes de sécurité (CSP, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`), pages d'erreur sans détail technique.
 
 ## Vérifications
@@ -96,4 +111,4 @@ find app bin -name '*.php' -exec php -l {} \;
 php bin/install.php --force
 ```
 
-Tests réalisés avant rendu : voir `docs/Flightphp-Avancement-20260712.md`, `docs/Flightphp-Avancement-20261208.md` et `docs/recherche.md`.
+Tests réalisés avant rendu : voir `docs/Flightphp-Avancement-20260712.md`, `docs/Flightphp-Avancement-20261208.md`, `docs/Avancement_binome_niveau3_partie1.md`, `docs/Avancement_binome_niveau3_partie2.md` et `docs/recherche.md`.

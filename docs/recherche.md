@@ -10,7 +10,7 @@ Contexte choisi : **gargote**. Application FlightPHP 3 + SQLite + PHP 8.3 + HTML
 
 **Réalisé.** Inscription publique avec rôle `utilisateur`, connexion par e-mail + mot de passe, déconnexion POST avec CSRF. Les comptes de démonstration sont fournis. Le mot de passe est haché avec `password_hash(PASSWORD_BCRYPT)` et vérifié avec `password_verify`. On limite à 5 tentatives / 10 minutes par session. Les messages d'erreur sont génériques. La session est régénérée à la connexion et à la déconnexion. Timeouts : 30 min inactivité, 8 h maximum.
 
-**Réinitialisation du mot de passe par e-mail : non réalisée.** C'est prévu en niveau 3. Il faudrait un envoi d'e-mail, un jeton expirable à usage unique et invalider le jeton après utilisation.
+**Réinitialisation du mot de passe : réalisée au niveau 3.** Le lien est simulé dans `storage/logs/emails.log`. Le jeton est aléatoire, stocké haché, valable 30 minutes, à usage unique. Le message reste le même si l’adresse n’existe pas. Limite : 3 demandes par heure et par compte.
 
 Source : OWASP Password Storage Cheat Sheet https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html ; OWASP Forgot Password Cheat Sheet https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html
 
@@ -251,9 +251,38 @@ Maquettes initiales + rendus validés dans `docs/maquettes/`. Rendus : `login-de
 
 Source : Figma https://www.figma.com ; Excalidraw https://excalidraw.com ; NN/g Card Sorting https://www.nngroup.com/articles/card-sorting-definition/ ; Storytelling with Data https://www.storytellingwithdata.com/blog ; W3C WAI Form Validation https://www.w3.org/WAI/tutorials/forms/validation/
 
+
+## Niveau 3
+
+### Mot de passe oublié et vérification d’e-mail
+
+Le jeton est créé côté serveur avec `random_bytes`, puis seul son hash SHA-256 est stocké. On peut donc vérifier le lien sans garder le jeton en clair dans la base. Après usage, on marque le jeton comme utilisé et on invalide les autres jetons du compte. Le message de demande est le même pour une adresse connue ou inconnue, pour ne pas révéler si le compte existe.
+
+Pour la vérification d’e-mail, le compte est créé avec `email_verified_at` vide. Tant que l’adresse n’est pas vérifiée, la personne peut se connecter, ouvrir son profil et demander un nouveau lien, mais les autres pages sont bloquées. Si elle change d’adresse dans le profil, l’ancienne confirmation est effacée et la nouvelle adresse doit être vérifiée.
+
+Sources : OWASP Forgot Password Cheat Sheet https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html ; OWASP Password Storage Cheat Sheet https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+
+### Journal et historique
+
+Le journal garde les connexions réussies ou refusées, les suppressions, les purges, les changements de rôle et les changements de statut. On n’y écrit jamais de mot de passe ni de jeton. L’écran `/admin/journal` est réservé à l’administrateur et peut être filtré par action, utilisateur et dates.
+
+L’historique des commandes est séparé : commande, ancien statut, nouveau statut, utilisateur et date. Il est rempli quand la commande est créée et à chaque changement autorisé. Les transitions restent `draft` vers `validated`, puis `validated` vers `delivered`. L’annulation reste possible seulement depuis `draft` ou `validated`, par un gestionnaire ou un administrateur.
+
+Source : OWASP Authorization Cheat Sheet https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+
+### Corbeille, alertes, préférences et perte de connexion
+
+La corbeille regroupe les clients, catégories et produits supprimés. Restaurer un élément ne restaure pas les autres : restaurer un client ne touche pas ses commandes, qui n’ont jamais été supprimées. Restaurer un produit ne le montre dans la carte que si sa catégorie est active. La purge reste réservée à l’administrateur et elle est bloquée quand des données sont liées. On ne vide pas la corbeille automatiquement, parce que la suppression définitive est irréversible.
+
+Les alertes du tableau de bord sont calculées en SQL : stock de 5 ou moins, commande validée depuis plus de 2 heures. Chaque alerte a un texte, une icône et un lien vers la liste filtrée. Les préférences sont dans la table `user_preferences` : langue `fr` ou `en` pour la navigation principale, et alertes activées ou non. Elles sont lues à la connexion, donc retrouvées depuis un autre navigateur.
+
+Quand le navigateur passe hors ligne, le formulaire n’est pas envoyé : un message explique que la saisie est conservée, et le bouton Réessayer renvoie le même formulaire une fois la connexion revenue. Le garde anti-double-envoi évite un second clic. Si le serveur a déjà traité la demande mais que la réponse est perdue, il peut rester un risque de doublon : nous n’avons pas ajouté de clé d’idempotence côté serveur.
+
+Sources : SQLite SELECT https://www.sqlite.org/lang_select.html ; MDN Window online https://developer.mozilla.org/en-US/docs/Web/API/Window/online_event ; MDN Window offline https://developer.mozilla.org/en-US/docs/Web/API/Window/offline_event ; MDN Navigator onLine https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine ; WCAG Contrast https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html
+
 ## Points laissés ouverts
 
-- Reset password par e-mail, vérification e-mail, préférences/langue/notifications, `AuditLog`, historique détaillé, suppression logique commandes : non implémentés. Niveau 3 ou hors niveau 1-2. Recherche sourcée conservée.
+- Pas de vrai envoi d’e-mail : les liens sont dans `storage/logs/emails.log`. Suppression logique des commandes : non implémentée, on annule une commande à la place.
 - Test externe + relecture humaine sources + vérification membre 2 + push/PR + review enseignant restent à faire.
 - Pas de claim compatibilité lecteur d'écran au-delà des checks structurels + WCAG + contraste + cibles + attributs `aria-*`. Pas d'audit expert humain.
 - Captures vérifiées structurellement + DOM + screenshots commités ; pas d'inspection image par modèle sans vision.
