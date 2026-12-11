@@ -122,6 +122,7 @@ class ProductController
 
         $model = new ProductModel(Flight::db());
         $id = $model->create($data['values']);
+        audit('product_created', 'product', $id, 'Produit créé : ' . $data['values']['name']);
         flash('success', 'Le produit « ' . $data['values']['name'] . ' » a été ajouté à la carte.');
         Flight::redirect('/admin/products/' . $id);
     }
@@ -167,6 +168,7 @@ class ProductController
         }
 
         $model->update((int) $id, $data['values']);
+        audit('product_updated', 'product', (int) $id, 'Produit modifié : ' . $data['values']['name']);
         flash('success', 'Le produit « ' . $data['values']['name'] . ' » a été mis à jour.');
         Flight::redirect('/admin/products/' . $id);
     }
@@ -210,6 +212,7 @@ class ProductController
         }
 
         $model->softDelete((int) $id);
+        audit('product_deleted', 'product', (int) $id, 'Produit retiré de la carte : ' . $product['name']);
         flash('success', 'Le produit « ' . $product['name'] . ' » a été retiré de la carte.');
         Flight::redirect('/admin/products');
     }
@@ -226,6 +229,7 @@ class ProductController
         }
 
         $model->restore((int) $id);
+        audit('product_restored', 'product', (int) $id, 'Produit restauré : ' . $product['name']);
         flash('success', 'Le produit « ' . $product['name'] . ' » a été restauré.');
         Flight::redirect('/admin/products/' . $id);
     }
@@ -279,6 +283,7 @@ class ProductController
         }
 
         $model->forceDelete((int) $id);
+        audit('product_purged', 'product', (int) $id, 'Produit supprimé définitivement : ' . $product['name']);
         flash('success', 'Le produit « ' . $product['name'] . ' » a été supprimé définitivement.');
         Flight::redirect('/admin/products?corbeille=1');
     }

@@ -49,6 +49,9 @@
                 <a class="nav-link<?= $active === 'users' ? ' is-active' : '' ?>" href="/admin/users"<?= $active === 'users' ? ' aria-current="page"' : '' ?>>
                     <?= icon('settings', 19) ?><span>Comptes</span>
                 </a>
+                <a class="nav-link<?= $active === 'journal' ? ' is-active' : '' ?>" href="/admin/journal"<?= $active === 'journal' ? ' aria-current="page"' : '' ?>>
+                    <?= icon('receipt', 19) ?><span>Journal</span>
+                </a>
             <?php endif; ?>
         </nav>
 

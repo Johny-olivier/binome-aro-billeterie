@@ -90,6 +90,7 @@ class OrderController
                 (int) current_user()['id'],
                 $data['quantities']
             );
+            audit('order_created', 'order', $id, 'Commande créée en brouillon.');
             flash('success', 'La commande #' . $id . ' a été créée en brouillon.');
             Flight::redirect('/admin/orders/' . $id);
         } catch (DomainException $exception) {
@@ -118,6 +119,7 @@ class OrderController
             ],
             'commande' => $order,
             'lignes' => $model->getLines((int) $order['id']),
+            'historique' => $model->getHistory((int) $order['id']),
             'peut_modifier' => $order['status'] === 'draft'
                 && (is_manager() || (int) $order['user_id'] === (int) current_user()['id']),
         ]);
@@ -182,6 +184,7 @@ class OrderController
 
         try {
             $model->update((int) $id, (int) $data['values']['customer_id'], $data['quantities']);
+            audit('order_updated', 'order', (int) $id, 'Commande brouillon modifiée.');
             flash('success', 'La commande #' . $id . ' a été mise à jour.');
             Flight::redirect('/admin/orders/' . $id);
         } catch (DomainException $exception) {
@@ -209,7 +212,8 @@ class OrderController
             return;
         }
 
-        $model->updateStatus((int) $id, $target);
+        $model->updateStatus((int) $id, $target, (int) current_user()['id']);
+        audit('order_status_changed', 'order', (int) $id, 'Statut : ' . order_status_label($target) . '.');
         flash('success', 'La commande #' . $id . ' est maintenant : ' . order_status_label($target) . '.');
         Flight::redirect('/admin/orders/' . $id);
     }
@@ -263,7 +267,8 @@ class OrderController
             return;
         }
 
-        $model->cancel((int) $id);
+        $model->cancel((int) $id, (int) current_user()['id']);
+        audit('order_cancelled', 'order', (int) $id, 'Commande annulée.');
         flash('success', 'La commande #' . $id . ' a été annulée.');
         Flight::redirect('/admin/orders/' . $id);
     }

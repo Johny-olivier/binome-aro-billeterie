@@ -147,3 +147,36 @@ $currentStep = $status === 'cancelled' ? -1 : ($order[$status] ?? 0);
         </table>
     </div>
 </section>
+
+
+<section class="section-block">
+    <div class="section-head">
+        <div>
+            <h2>Historique des statuts</h2>
+            <p>Chaque changement est enregistré avec la date et l’utilisateur.</p>
+        </div>
+    </div>
+    <?php if (empty($historique)): ?>
+        <div class="empty-state empty-state--bordered">
+            <?= icon('clock', 34) ?>
+            <h3>Aucun historique</h3>
+            <p>Aucun changement de statut n’a encore été enregistré.</p>
+        </div>
+    <?php else: ?>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Date</th><th scope="col">Ancien statut</th><th scope="col">Nouveau statut</th><th scope="col">Par</th></tr></thead>
+                <tbody>
+                <?php foreach ($historique as $entry): ?>
+                    <tr>
+                        <td><?= e(date_fr($entry['created_at'], true)) ?></td>
+                        <td><?= $entry['old_status'] ? order_status_badge($entry['old_status']) : '<span class="muted">Création</span>' ?></td>
+                        <td><?= order_status_badge($entry['new_status']) ?></td>
+                        <td><?= e($entry['changed_by_name'] ?? 'Système') ?></td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+    <?php endif; ?>
+</section>

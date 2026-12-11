@@ -89,6 +89,7 @@ class CustomerController
 
         $model = new CustomerModel(Flight::db());
         $id = $model->create($data['values']);
+        audit('customer_created', 'customer', $id, 'Client créé : ' . $data['values']['name']);
         flash('success', 'Le client « ' . $data['values']['name'] . ' » a été créé.');
         Flight::redirect('/admin/customers/' . $id);
     }
@@ -174,6 +175,7 @@ class CustomerController
         }
 
         $model->update((int) $id, $data['values']);
+        audit('customer_updated', 'customer', (int) $id, 'Client modifié : ' . $data['values']['name']);
         flash('success', 'Le client « ' . $data['values']['name'] . ' » a été mis à jour.');
         Flight::redirect('/admin/customers/' . $id);
     }
@@ -217,6 +219,7 @@ class CustomerController
         }
 
         $model->softDelete((int) $id);
+        audit('customer_deleted', 'customer', (int) $id, 'Client placé dans la corbeille : ' . $client['name']);
         flash('success', 'Le client « ' . $client['name'] . ' » a été placé dans la corbeille.');
         Flight::redirect('/admin/customers');
     }
@@ -233,6 +236,7 @@ class CustomerController
         }
 
         $model->restore((int) $id);
+        audit('customer_restored', 'customer', (int) $id, 'Client restauré : ' . $client['name']);
         flash('success', 'Le client « ' . $client['name'] . ' » a été restauré.');
         Flight::redirect('/admin/customers/' . $id);
     }
@@ -286,6 +290,7 @@ class CustomerController
         }
 
         $model->forceDelete((int) $id);
+        audit('customer_purged', 'customer', (int) $id, 'Client supprimé définitivement : ' . $client['name']);
         flash('success', 'Le client « ' . $client['name'] . ' » a été supprimé définitivement.');
         Flight::redirect('/admin/customers?corbeille=1');
     }

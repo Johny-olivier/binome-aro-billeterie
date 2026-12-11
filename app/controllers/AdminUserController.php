@@ -2,6 +2,7 @@
 
 namespace app\controllers;
 
+use app\models\TokenModel;
 use app\models\UserModel;
 use flight\Engine;
 use Flight;
@@ -96,7 +97,13 @@ class AdminUserController
             return;
         }
 
-        $model->create($values['name'], $values['email'], $password, $values['role']);
+        $id = $model->create($values['name'], $values['email'], $password, $values['role']);
+        $model->createPreferenceRow($id);
+        $token = (new TokenModel(Flight::db(), 'verification'))->create($id, 1440);
+        $host = trim((string) ($_SERVER['HTTP_HOST'] ?? 'localhost:8000'));
+        $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+        send_simulated_email($values['email'], 'Vérifiez votre adresse e-mail Gargotte', $scheme . '://' . $host . '/verify-email?token=' . $token);
+        audit('user_created', 'user', $id, 'Compte créé avec le rôle ' . role_label($values['role']) . '.');
         flash('success', 'Le compte de « ' . $values['name'] . ' » a été créé.');
         Flight::redirect('/admin/users');
     }
@@ -130,6 +137,7 @@ class AdminUserController
         }
 
         $model->updateRole((int) $id, $role);
+        audit('role_changed', 'user', (int) $id, 'Rôle : ' . role_label($user['role']) . ' → ' . role_label($role) . '.');
         flash('success', 'Le rôle de « ' . $user['name'] . ' » est maintenant : ' . role_label($role) . '.');
         Flight::redirect('/admin/users');
     }

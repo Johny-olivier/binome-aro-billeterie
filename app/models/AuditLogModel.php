@@ -22,7 +22,7 @@ class AuditLogModel
 
     public function actions(): array
     {
-        return $this->db->query('SELECT DISTINCT action FROM audit_logs ORDER BY action ASC')->fetchAll(PDO::FETCH_COLUMN);
+        return $this->db->query('SELECT DISTINCT action FROM audit_logs ORDER BY action ASC')->fetchAll(\PDO::FETCH_COLUMN);
     }
 
     public function count(array $filters): int

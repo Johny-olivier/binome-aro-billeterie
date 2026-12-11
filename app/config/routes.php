@@ -5,6 +5,7 @@ use app\controllers\AuthController;
 use app\controllers\CategoryController;
 use app\controllers\CustomerController;
 use app\controllers\DashboardController;
+use app\controllers\JournalController;
 use app\controllers\OrderController;
 use app\controllers\ProductController;
 use app\controllers\ProfileController;
@@ -111,6 +112,8 @@ $router->group('', function (Router $router) use ($app) {
         $router->get('/profile', [ProfileController::class, 'index']);
         $router->post('/profile', [ProfileController::class, 'update']);
         $router->post('/profile/password', [ProfileController::class, 'password']);
+
+        $router->get('/journal', [JournalController::class, 'index']);
 
         // Comptes (administrateur)
         $router->get('/users', [AdminUserController::class, 'index']);
