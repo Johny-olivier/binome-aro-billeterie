@@ -166,7 +166,6 @@ class OrderModel
             $delete->execute([$orderId]);
 
             $this->writeLines($orderId, $quantities);
-            $this->insertHistory($orderId, null, 'draft', $userId, $now);
             $this->db->commit();
         } catch (\Throwable $exception) {
             $this->db->rollBack();
