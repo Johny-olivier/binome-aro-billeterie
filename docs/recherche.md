@@ -258,7 +258,7 @@ Source : Figma https://www.figma.com ; Excalidraw https://excalidraw.com ; NN/g 
 
 Le jeton est créé côté serveur avec `random_bytes`, puis seul son hash SHA-256 est stocké. On peut donc vérifier le lien sans garder le jeton en clair dans la base. Après usage, on marque le jeton comme utilisé et on invalide les autres jetons du compte. Le message de demande est le même pour une adresse connue ou inconnue, pour ne pas révéler si le compte existe.
 
-Pour la vérification d’e-mail, le compte est créé avec `email_verified_at` vide. Tant que l’adresse n’est pas vérifiée, la personne peut se connecter, ouvrir son profil et demander un nouveau lien, mais les autres pages sont bloquées. Si elle change d’adresse dans le profil, l’ancienne confirmation est effacée et la nouvelle adresse doit être vérifiée.
+Pour la vérification d’e-mail, le compte est créé avec `email_verified_at` vide. Tant que l’adresse n’est pas vérifiée, la personne peut se connecter, ouvrir son profil et demander un nouveau lien, mais les autres pages sont bloquées. Si elle change d’adresse dans le profil, la nouvelle adresse est mise en attente dans `pending_email` : l’ancienne adresse reste active jusqu’à la vérification de la nouvelle.
 
 Sources : OWASP Forgot Password Cheat Sheet https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html ; OWASP Password Storage Cheat Sheet https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
 

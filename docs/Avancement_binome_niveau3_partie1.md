@@ -82,7 +82,7 @@ Si le lien traîne, n’importe qui peut changer le mot de passe plus tard. S’
 
 **Règle retenue pour l'accès avant vérification (fonctions bloquées ou non) et justification :**
 
-La personne peut se connecter, ouvrir son profil et demander un nouveau lien. Les autres pages sont bloquées. Sans adresse vérifiée, on ne peut rien faire dans l’application. Quand l’adresse change dans le profil, elle est remplacée après saisie du mot de passe actuel, puis `email_verified_at` repasse à vide jusqu’à la confirmation du nouveau lien.
+La personne peut se connecter, ouvrir son profil et demander un nouveau lien. Les autres pages sont bloquées. Sans adresse vérifiée, on ne peut rien faire dans l’application. Quand l’adresse change dans le profil, la nouvelle adresse est gardée dans `pending_email`. L’ancienne adresse reste celle du compte jusqu’au clic sur le lien de vérification ; à ce moment-là seulement, elle est remplacée.
 
 ---
 
