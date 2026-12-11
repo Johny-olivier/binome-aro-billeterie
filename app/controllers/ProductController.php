@@ -25,10 +25,11 @@ class ProductController
         $direction = (string) (Flight::request()->query->direction ?? 'asc');
         $page = max(1, (int) (Flight::request()->query->page ?? 1));
         $trash = is_manager() && (int) (Flight::request()->query->corbeille ?? 0) === 1;
+        $lowStock = (int) (Flight::request()->query->stock_bas ?? 0) === 1;
 
         $model = new ProductModel(Flight::db());
         $categoryModel = new CategoryModel(Flight::db());
-        $total = $model->count($search, $categoryId, $trash);
+        $total = $model->count($search, $categoryId, $trash, $lowStock);
         $pagination = paginate($total, $page, 8);
         $products = $model->paginate(
             $search,
@@ -37,7 +38,8 @@ class ProductController
             $direction,
             $pagination['per_page'],
             $pagination['offset'],
-            $trash
+            $trash,
+            $lowStock
         );
 
         page('products/list', [
@@ -54,6 +56,7 @@ class ProductController
             'sort' => $sort,
             'direction' => $direction,
             'trash' => $trash,
+            'low_stock' => $lowStock,
             'pagination' => $pagination,
         ]);
     }

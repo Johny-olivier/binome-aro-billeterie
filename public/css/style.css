@@ -1064,10 +1064,17 @@ table { border-collapse: collapse; width: 100%; }
 .banner strong { font-size: 14px; }
 .banner span { color: var(--ink-soft); }
 
+.banner--success {
+    border-color: rgba(47, 125, 92, 0.28);
+    background: var(--green-soft);
+}
+
 .banner--warning {
     border-color: rgba(168, 114, 31, 0.3);
     background: var(--amber-soft);
 }
+
+.alert-list { display: flex; flex-direction: column; gap: 10px; }
 
 .banner--danger {
     border-color: rgba(178, 58, 47, 0.28);

@@ -26,6 +26,7 @@ class OrderController
             'customer_id' => (int) (Flight::request()->query->client ?? 0),
             'date_from' => (string) (Flight::request()->query->du ?? ''),
             'date_to' => (string) (Flight::request()->query->au ?? ''),
+            'late' => (int) (Flight::request()->query->retard ?? 0) === 1,
         ];
         $sort = (string) (Flight::request()->query->sort ?? 'created_at');
         $direction = strtolower((string) (Flight::request()->query->direction ?? 'desc')) === 'asc' ? 'asc' : 'desc';

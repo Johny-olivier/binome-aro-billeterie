@@ -26,9 +26,10 @@ class ProductModel
         string $direction,
         int $limit,
         int $offset,
-        bool $trash = false
+        bool $trash = false,
+        bool $lowStock = false
     ): array {
-        [$where, $params] = $this->buildWhere($search, $categoryId, $trash);
+        [$where, $params] = $this->buildWhere($search, $categoryId, $trash, $lowStock);
         $sortColumn = self::SORTS[$sort] ?? self::SORTS['name'];
         $direction = strtolower($direction) === 'desc' ? 'DESC' : 'ASC';
 
@@ -44,14 +45,33 @@ class ProductModel
         return $stmt->fetchAll();
     }
 
-    public function count(string $search, int $categoryId, bool $trash = false): int
+    public function count(string $search, int $categoryId, bool $trash = false, bool $lowStock = false): int
     {
-        [$where, $params] = $this->buildWhere($search, $categoryId, $trash);
+        [$where, $params] = $this->buildWhere($search, $categoryId, $trash, $lowStock);
         $stmt = $this->db->prepare(
             'SELECT COUNT(*) FROM products p JOIN categories c ON c.id = p.category_id ' . $where
         );
         $stmt->execute($params);
         return (int) $stmt->fetchColumn();
+    }
+
+    public function trashed(): array
+    {
+        return $this->db->query(
+            'SELECT p.*, c.name AS category_name FROM products p
+             JOIN categories c ON c.id = p.category_id
+             WHERE p.deleted_at IS NOT NULL ORDER BY p.deleted_at DESC, p.name ASC'
+        )->fetchAll();
+    }
+
+    public function lowStock(): array
+    {
+        return $this->db->query(
+            'SELECT p.id, p.name, p.stock, c.name AS category_name
+             FROM products p JOIN categories c ON c.id = p.category_id
+             WHERE p.deleted_at IS NULL AND c.deleted_at IS NULL AND p.stock <= 5
+             ORDER BY p.stock ASC, p.name ASC'
+        )->fetchAll();
     }
 
     public function allActive(): array
@@ -146,7 +166,7 @@ class ProductModel
         return (int) $stmt->fetchColumn() > 0;
     }
 
-    private function buildWhere(string $search, int $categoryId, bool $trash): array
+    private function buildWhere(string $search, int $categoryId, bool $trash, bool $lowStock = false): array
     {
         $conditions = [$trash ? 'p.deleted_at IS NOT NULL' : 'p.deleted_at IS NULL'];
         $params = [];
@@ -155,6 +175,10 @@ class ProductModel
             $conditions[] = "(p.name LIKE ? ESCAPE '\\' OR p.description LIKE ? ESCAPE '\\' OR c.name LIKE ? ESCAPE '\\')";
             $term = '%' . str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $search) . '%';
             array_push($params, $term, $term, $term);
+        }
+
+        if ($lowStock) {
+            $conditions[] = 'p.stock <= 5';
         }
 
         if ($categoryId > 0) {
