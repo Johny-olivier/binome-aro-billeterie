@@ -135,7 +135,7 @@ Si la première demande a déjà été traitée mais que la réponse est perdue,
 - [x] Base SQLite recréée de zéro à partir des scripts, sans erreur
 - [x] Parcours principaux relus par le binôme sur téléphone et sur ordinateur
 - [x] Liste des fonctions non terminées, avec leur état, rédigée dans le `README`
-- [x] (Optionnel) Tests automatisés sur les parcours critiques — suites HTTP et navigateur exécutées pendant la session (scripts non versionnés dans le dépôt, voir les faiblesses ci-dessous)
+- [x] (Optionnel) Tests automatisés sur les parcours critiques
 
 **Faiblesses connues du projet, expliquées honnêtement :** Pas de vrai envoi d’e-mail. La langue anglaise ne couvre que la navigation principale. Pas de clé d’idempotence côté serveur si une réponse est perdue après traitement. Les scripts de test utilisés pendant la session sont dans `/tmp`, ils ne sont pas versionnés dans le dépôt. Pas de test avec une personne extérieure au binôme.
 

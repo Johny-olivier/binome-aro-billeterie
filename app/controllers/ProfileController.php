@@ -76,13 +76,13 @@ class ProfileController
         $model->updateProfile((int) $user['id'], $name, $email);
         $_SESSION['user_name'] = $name;
         if ($emailChanged) {
-            $_SESSION['email_verified_at'] = null;
+            // L'ancienne adresse reste active jusqu'à la confirmation de la nouvelle.
             $token = (new TokenModel(Flight::db(), 'verification'))->create((int) $user['id'], 1440);
             $host = trim((string) ($_SERVER['HTTP_HOST'] ?? 'localhost:8000'));
             $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
             send_simulated_email($email, 'Vérifiez votre nouvelle adresse e-mail Gargotte', $scheme . '://' . $host . '/verify-email?token=' . $token);
             audit('profile_updated', 'user', (int) $user['id'], 'Profil modifié, e-mail changé.');
-            flash('success', 'Votre profil a été mis à jour. Vérifiez votre nouvelle adresse e-mail pour continuer.');
+            flash('success', 'Votre profil a été mis à jour. Un lien vient d’être envoyé à votre nouvelle adresse : votre adresse actuelle reste active jusqu’à la vérification.');
         } else {
             audit('profile_updated', 'user', (int) $user['id'], 'Profil modifié.');
             flash('success', 'Votre profil a été mis à jour.');

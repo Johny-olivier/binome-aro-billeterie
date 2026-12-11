@@ -54,21 +54,26 @@ class UserModel
         $current = $this->findById($id);
         $emailChanged = $current !== null && strcasecmp((string) $current['email'], $email) !== 0;
         if ($emailChanged) {
+            // L'ancienne adresse reste active : la nouvelle est seulement mise en attente.
             $stmt = $this->db->prepare(
-                "UPDATE users SET name = ?, email = ?, email_verified_at = NULL, updated_at = datetime('now', 'localtime') WHERE id = ?"
+                "UPDATE users SET name = ?, pending_email = ?, updated_at = datetime('now', 'localtime') WHERE id = ?"
             );
-        } else {
-            $stmt = $this->db->prepare(
-                "UPDATE users SET name = ?, email = ?, updated_at = datetime('now', 'localtime') WHERE id = ?"
-            );
+            return $stmt->execute([$name, $email, $id]);
         }
-        return $stmt->execute([$name, $email, $id]);
+
+        $stmt = $this->db->prepare(
+            "UPDATE users SET name = ?, updated_at = datetime('now', 'localtime') WHERE id = ?"
+        );
+        return $stmt->execute([$name, $id]);
     }
 
     public function markEmailVerified(int $id): bool
     {
         $stmt = $this->db->prepare(
-            "UPDATE users SET email_verified_at = datetime('now', 'localtime'), updated_at = datetime('now', 'localtime') WHERE id = ?"
+            "UPDATE users SET email = COALESCE(pending_email, email), pending_email = NULL,
+                              email_verified_at = datetime('now', 'localtime'),
+                              updated_at = datetime('now', 'localtime')
+             WHERE id = ?"
         );
         return $stmt->execute([$id]);
     }
