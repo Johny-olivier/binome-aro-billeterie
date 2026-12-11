@@ -55,3 +55,11 @@
 - Cause racine : arbre de travail combiné + ajout large sans scinder par lot + vérifier propriétaire.
 - Détecteur manquant : `git status --short`, `git diff`, `git diff --cached`, `git diff --check`, liste `git ls-files`, scan `.env`, `config.php`, `.sqlite`, `.db`, `.gitignore`, backup avant scission.
 - Garde-fou : sauvegarder `git diff` + arbre ; branches `feat/<sujet>` depuis `dev` ; `git add <chemins>` ciblés uniquement ; commits FR `feat`, `fix`, `docs`, `chore`, `refactor`, `test`, `style`, `build`, `perf`, `ci` ; merge `--no-ff` `feat→dev`, `dev→main` ; relire chaque hunk ; `git rm --cached <chemin>` pour legacy tracké si requis ; `git reset` mixed (non `git reset --hard`) pour rescinder sans perte.
+
+
+## 2026-12-11 — Remplacement global qui touche une autre fonction
+- Timing : test de régression
+- Symptôme : modification d'un brouillon en erreur 500, variable `$userId` indéfinie.
+- Cause racine : un remplacement de texte identique a été appliqué à deux fonctions, dont une qui n'utilise pas les mêmes variables.
+- Détecteur manquant : relire `git diff` de chaque hunk et lancer la suite complète (65 contrôles) après chaque lot, pas seulement le nouveau test.
+- Garde-fou : ajouter du contexte (signature de la fonction) dans chaque remplacement ; après correction, relancer les anciens tests + les nouveaux tests niveau 3.
