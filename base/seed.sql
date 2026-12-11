@@ -2,11 +2,11 @@
 -- Tous les comptes utilisent le mot de passe : password
 -- (hash bcrypt versionné, identique dans les tests).
 
-INSERT INTO users (id, name, email, password, role, created_at, updated_at) VALUES
-(1, 'Aina Rakotomalala', 'admin@gargotte.fr', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'administrateur', datetime('now', 'localtime', '-60 days'), datetime('now', 'localtime', '-60 days')),
-(2, 'Marie Gérante', 'gerant@gargotte.fr', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'gestionnaire', datetime('now', 'localtime', '-55 days'), datetime('now', 'localtime', '-55 days')),
-(3, 'Jean Serveur', 'serveur@gargotte.fr', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'utilisateur', datetime('now', 'localtime', '-50 days'), datetime('now', 'localtime', '-50 days')),
-(4, 'Soa Serveuse', 'serveuse@gargotte.fr', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'utilisateur', datetime('now', 'localtime', '-40 days'), datetime('now', 'localtime', '-40 days'));
+INSERT INTO users (id, name, email, password, role, email_verified_at, created_at, updated_at) VALUES
+(1, 'Aina Rakotomalala', 'admin@gargotte.fr', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'administrateur', datetime('now', 'localtime', '-60 days'), datetime('now', 'localtime', '-60 days'), datetime('now', 'localtime', '-60 days')),
+(2, 'Marie Gérante', 'gerant@gargotte.fr', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'gestionnaire', datetime('now', 'localtime', '-55 days'), datetime('now', 'localtime', '-55 days'), datetime('now', 'localtime', '-55 days')),
+(3, 'Jean Serveur', 'serveur@gargotte.fr', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'utilisateur', datetime('now', 'localtime', '-50 days'), datetime('now', 'localtime', '-50 days'), datetime('now', 'localtime', '-50 days')),
+(4, 'Soa Serveuse', 'serveuse@gargotte.fr', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'utilisateur', datetime('now', 'localtime', '-40 days'), datetime('now', 'localtime', '-40 days'), datetime('now', 'localtime', '-40 days'));
 
 INSERT INTO customers (id, name, phone, email, created_at, updated_at, deleted_at) VALUES
 (1, 'Jean Dupont', '034 12 345 67', 'jean.dupont@example.mg', datetime('now', 'localtime', '-45 days'), datetime('now', 'localtime', '-45 days'), NULL),
@@ -28,7 +28,7 @@ INSERT INTO categories (id, name, created_at, updated_at, deleted_at) VALUES
 
 INSERT INTO products (id, category_id, name, description, price, stock, created_at, updated_at, deleted_at) VALUES
 (1, 1, 'Soupe du jour', 'Légumes de saison et herbes fraîches.', 6.00, 20, datetime('now', 'localtime', '-60 days'), datetime('now', 'localtime', '-60 days'), NULL),
-(2, 1, 'Salade fraîche', 'Salade verte, tomates et vinaigrette maison.', 7.50, 15, datetime('now', 'localtime', '-60 days'), datetime('now', 'localtime', '-60 days'), NULL),
+(2, 1, 'Salade fraîche', 'Salade verte, tomates et vinaigrette maison.', 7.50, 4, datetime('now', 'localtime', '-60 days'), datetime('now', 'localtime', '-60 days'), NULL),
 (3, 2, 'Steak frites', 'Steak grillé et frites maison.', 15.50, 30, datetime('now', 'localtime', '-60 days'), datetime('now', 'localtime', '-60 days'), NULL),
 (4, 2, 'Burger Gargotte', 'Pain maison, viande, fromage et crudités.', 12.00, 25, datetime('now', 'localtime', '-60 days'), datetime('now', 'localtime', '-60 days'), NULL),
 (5, 2, 'Plat du jour', 'Selon le marché du jour.', 11.00, 20, datetime('now', 'localtime', '-60 days'), datetime('now', 'localtime', '-60 days'), NULL),
@@ -79,3 +79,13 @@ INSERT INTO order_lines (order_id, product_id, quantity, unit_price) VALUES
 (11, 13, 1, 2.00),
 (12, 4, 2, 12.00),
 (12, 11, 2, 2.50);
+
+
+INSERT INTO order_status_history (order_id, old_status, new_status, changed_by, created_at)
+SELECT id, NULL, 'draft', user_id, created_at FROM orders;
+INSERT INTO order_status_history (order_id, old_status, new_status, changed_by, created_at)
+SELECT id, 'draft', 'validated', 2, updated_at FROM orders WHERE status IN ('validated', 'delivered');
+INSERT INTO order_status_history (order_id, old_status, new_status, changed_by, created_at)
+SELECT id, 'validated', 'delivered', 2, updated_at FROM orders WHERE status = 'delivered';
+INSERT INTO order_status_history (order_id, old_status, new_status, changed_by, created_at)
+SELECT id, 'draft', 'cancelled', 2, updated_at FROM orders WHERE status = 'cancelled';

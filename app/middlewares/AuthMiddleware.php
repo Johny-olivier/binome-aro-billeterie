@@ -36,5 +36,15 @@ class AuthMiddleware
         }
 
         $_SESSION['last_activity'] = $now;
+
+        // Tant que l'adresse n'est pas vérifiée, seul le profil et la page de vérification sont accessibles.
+        $path = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?: '';
+        $allowed = [$path === '/admin/profile' || str_starts_with($path, '/admin/profile/')
+            || str_starts_with($path, '/admin/verification-email')];
+        if (empty($_SESSION['email_verified_at']) && !$allowed[0]) {
+            flash('error', 'Vérifiez votre adresse e-mail pour accéder à cette page.');
+            Flight::redirect('/admin/verification-email');
+            exit;
+        }
     }
 }
