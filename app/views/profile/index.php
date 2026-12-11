@@ -108,6 +108,40 @@ $since = $utilisateur['created_at'] ?? null;
     </section>
 </div>
 
+
+<section class="panel panel--compact section-block">
+    <div class="panel__head">
+        <div>
+            <h2>Préférences</h2>
+            <p>Langue de la navigation et alertes du tableau de bord. Ces choix sont enregistrés sur votre compte.</p>
+        </div>
+    </div>
+    <form method="POST" action="/admin/profile/preferences" class="stack-form" data-loading>
+        <?= csrf_field() ?>
+        <div class="field-grid">
+            <div class="field">
+                <label class="field__label" for="pref-locale">Langue de l’interface</label>
+                <select class="field__select<?= field_class($preference_errors, 'locale') ?>" id="pref-locale" name="locale" data-custom<?= field_describedby($preference_errors, 'locale') ?>>
+                    <option value="fr"<?= ($preferences['locale'] ?? 'fr') === 'fr' ? ' selected' : '' ?>>Français</option>
+                    <option value="en"<?= ($preferences['locale'] ?? 'fr') === 'en' ? ' selected' : '' ?>>English</option>
+                </select>
+                <?= field_error($preference_errors, 'locale') ?>
+            </div>
+            <div class="field">
+                <label class="field__label" for="pref-notifications">Alertes du tableau de bord</label>
+                <select class="field__select<?= field_class($preference_errors, 'notifications') ?>" id="pref-notifications" name="notifications" data-custom<?= field_describedby($preference_errors, 'notifications') ?>>
+                    <option value="1"<?= (int) ($preferences['notifications_enabled'] ?? 1) === 1 ? ' selected' : '' ?>>Activées</option>
+                    <option value="0"<?= (int) ($preferences['notifications_enabled'] ?? 1) === 0 ? ' selected' : '' ?>>Désactivées</option>
+                </select>
+                <?= field_error($preference_errors, 'notifications') ?>
+            </div>
+        </div>
+        <div class="form-actions form-actions--start">
+            <button type="submit" class="btn btn--secondary" data-loading-label="Enregistrement…">Enregistrer les préférences</button>
+        </div>
+    </form>
+</section>
+
 <?php if (is_admin()): ?>
     <section class="panel panel--compact section-block">
         <div class="panel__head">

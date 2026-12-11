@@ -44,9 +44,58 @@
         });
     });
 
+    /* Perte de connexion : saisie conservée, réessai sans double envoi */
+    var offlineBanner = document.getElementById('offline-banner');
+    var offlineMessage = document.getElementById('offline-message');
+    var offlineRetry = document.getElementById('offline-retry');
+    var pendingForm = null;
+
+    function showOffline(form) {
+        pendingForm = form || pendingForm;
+        if (offlineBanner) {
+            offlineBanner.hidden = false;
+        }
+        if (offlineMessage) {
+            offlineMessage.textContent = 'Connexion perdue. Votre saisie est conservée sur cette page.';
+        }
+    }
+
+    window.addEventListener('offline', function () { showOffline(pendingForm); });
+    window.addEventListener('online', function () {
+        if (pendingForm) {
+            if (offlineBanner) { offlineBanner.hidden = false; }
+            if (offlineMessage) { offlineMessage.textContent = 'Connexion retrouvée. Cliquez sur Réessayer pour envoyer une seule fois.'; }
+        } else if (offlineBanner) { offlineBanner.hidden = true; }
+    });
+    if (offlineRetry) {
+        offlineRetry.addEventListener('click', function () {
+            if (!navigator.onLine) {
+                showOffline(pendingForm);
+                return;
+            }
+            if (offlineBanner) { offlineBanner.hidden = true; }
+            if (pendingForm) {
+                var form = pendingForm;
+                pendingForm = null;
+                if (typeof form.requestSubmit === 'function') { form.requestSubmit(); } else { form.submit(); }
+            }
+        });
+    }
+    if (!navigator.onLine) { showOffline(null); }
+
     /* Anti double-soumission et libellé de chargement */
     document.querySelectorAll('form[data-loading]').forEach(function (form) {
-        form.addEventListener('submit', function () {
+        form.addEventListener('submit', function (event) {
+            if (!navigator.onLine) {
+                event.preventDefault();
+                showOffline(form);
+                return;
+            }
+            if (form.dataset.submitted === '1') {
+                event.preventDefault();
+                return;
+            }
+            form.dataset.submitted = '1';
             form.querySelectorAll('button[type="submit"]').forEach(function (button) {
                 if (!button.dataset.originalLabel) {
                     button.dataset.originalLabel = button.textContent.trim();
