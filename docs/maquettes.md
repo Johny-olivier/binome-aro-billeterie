@@ -15,6 +15,12 @@ Rendus réels avec Playwright, navigateur Chromium, base réinstallée (`php bin
 | Catégories | `categories-desktop.png` | 1440 | Création/modification, doublon, produits liés, corbeille, restauration, purge admin |
 | Profil | `profile-desktop.png` | 1440 | Informations, e-mail + mot de passe actuel, changement mot de passe, accès comptes admin, aucun rôle éditable |
 | Comptes | `users-desktop.png` | 1440 | Liste, création, rôle, protection admin, menu par rôle |
+| Mot de passe oublié | `forgot-password-desktop.png` | 1440 | Demande de lien, message identique si adresse inconnue |
+| Alertes tableau de bord | `dashboard-alertes-desktop.png` | 1440 | Stock bas, commande en retard, liens filtrés |
+| Journal | `journal-desktop.png` | 1440 | Filtres action/utilisateur/dates, admin seulement |
+| Corbeille | `corbeille-desktop.png`, `corbeille-mobile.png` | 1440 / 375 | Clients, catégories, produits supprimés, restauration, purge admin |
+| Historique commande | `order-history-desktop.png` | 1440 | Statuts datés avec utilisateur |
+| Préférences | `profile-preferences-desktop.png` | 1440 | Langue fr/en, alertes activées/désactivées |
 
 ## Scénario « prendre une commande »
 
@@ -29,6 +35,17 @@ Rendus réels avec Playwright, navigateur Chromium, base réinstallée (`php bin
 9. Gestionnaire/admin : **Valider la commande** → **Validée**. **Marquer comme livrée** → **Livrée**. Transition inverse refusée. Utilisateur non gestionnaire sur commande autrui → accès refusé.
 10. Annuler (gestionnaire/admin) brouillon ou validée avec confirmation. Commande livrée/annulée ne peut plus évoluer.
 11. Retour liste + filtres conservés. Retour arrière + refresh sans renvoi accidentel.
+
+## Niveau 3 : démonstration
+
+1. Demander un mot de passe oublié, ouvrir le lien dans `storage/logs/emails.log`, changer le mot de passe. Réutiliser le lien : refusé.
+2. S’inscrire avec une nouvelle adresse, essayer d’ouvrir les clients : bloqué. Ouvrir le lien de vérification reçu dans le fichier d’e-mails, puis les clients s’ouvrent.
+3. Changer un statut de commande, ouvrir son détail et montrer l’historique.
+4. Supprimer un client sans commande, le retrouver dans `/admin/corbeille`, restaurer. Purge définitive seulement en administrateur.
+5. Tableau de bord : `Salade fraîche` est en stock bas dans le jeu de démonstration, la commande #7 est en retard. Cliquer sur les liens.
+6. Profil : passer en English, désactiver les alertes, se déconnecter, se reconnecter depuis une autre session : les choix restent.
+7. Journal en administrateur : retrouver connexion refusée, suppression et changement de statut.
+8. Couper la connexion dans le navigateur, envoyer un formulaire, voir le message, remettre la connexion, cliquer Réessayer : une seule ligne créée.
 
 ## Démonstration finale
 
