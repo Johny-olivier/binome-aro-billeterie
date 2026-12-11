@@ -80,8 +80,10 @@ class ProfileController
             $host = trim((string) ($_SERVER['HTTP_HOST'] ?? 'localhost:8000'));
             $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
             send_simulated_email($email, 'Vérifiez votre nouvelle adresse e-mail Gargotte', $scheme . '://' . $host . '/verify-email?token=' . $token);
+            audit('profile_updated', 'user', (int) $user['id'], 'Profil modifié, e-mail changé.');
             flash('success', 'Votre profil a été mis à jour. Vérifiez votre nouvelle adresse e-mail pour continuer.');
         } else {
+            audit('profile_updated', 'user', (int) $user['id'], 'Profil modifié.');
             flash('success', 'Votre profil a été mis à jour.');
         }
         Flight::redirect('/admin/profile');
@@ -124,6 +126,7 @@ class ProfileController
 
         $model->updatePassword((int) $user['id'], $new);
         session_regenerate_id(true);
+        audit('password_changed', 'user', (int) $user['id'], 'Mot de passe modifié depuis le profil.');
         flash('success', 'Votre mot de passe a été modifié.');
         Flight::redirect('/admin/profile');
     }
